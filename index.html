@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="neon-dark" data-style="standard">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<meta name="theme-color" content="#05080f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Techovia">
+<link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
+<link rel="apple-touch-icon" href="./assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Techovia Speed Test</title>
+
+<!-- ================= THEMES ================= -->
+<style id="theme-neon-dark">
+:root,[data-theme="neon-dark"]{
+  --bg:#04070f; --bg-2:#07101f;
+  --surface-1:#0a1526; --surface-2:#0f2039; --surface-3:#173156;
+  --border:rgba(148,180,255,.10); --border-strong:rgba(96,165,250,.32);
+  --text-1:#f4f7ff; --text-2:#a9b8d4; --text-3:#6d7d99;
+  --primary:#2563eb; --primary-2:#0ea5e9; --cyan:#38bdf8;
+  --primary-glow:rgba(37,99,235,.45); --accent-soft:rgba(56,189,248,.12);
+  --success:#10b981; --warning:#f59e0b; --danger:#ef4444;
+  --hero-start:#0a1930; --hero-end:#071224;
+  --radius-sm:10px; --radius-md:14px; --radius-lg:20px; --radius-xl:28px; --radius-full:999px;
+  --font-body:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --font-display:'Space Grotesk','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --t-fast:.15s ease; --t-base:.3s ease;
+}
+</style>
+
+<style id="theme-light">
+[data-theme="light"]{
+  --bg:#e8edf5; --bg-2:#dfe7f2;
+  --surface-1:#ffffff; --surface-2:#f3f6fb; --surface-3:#e1e8f3;
+  --border:rgba(15,23,42,.08); --border-strong:rgba(37,99,235,.28);
+  --text-1:#0b1526; --text-2:#42526b; --text-3:#7b8aa0;
+  --primary:#1d4ed8; --primary-2:#0369a1; --cyan:#0284c7;
+  --primary-glow:rgba(29,78,216,.18); --accent-soft:rgba(2,132,199,.10);
+  --success:#059669; --warning:#d97706; --danger:#dc2626;
+  --hero-start:#ffffff; --hero-end:#eef5ff;
+}
+</style>
+
+<style id="theme-emerald">
+[data-theme="emerald"]{
+  --bg:#02120d; --bg-2:#031a12;
+  --surface-1:#052419; --surface-2:#083525; --surface-3:#0c4733;
+  --border:rgba(52,211,153,.12); --border-strong:rgba(16,185,129,.32);
+  --text-1:#ecfdf5; --text-2:#a7f3d0; --text-3:#5eead4;
+  --primary:#059669; --primary-2:#10b981; --cyan:#2dd4bf;
+  --primary-glow:rgba(16,185,129,.35); --accent-soft:rgba(45,212,191,.10);
+  --success:#34d399; --warning:#fbbf24; --danger:#f87171;
+  --hero-start:#05271c; --hero-end:#02150f;
+}
+</style>
+
+<style id="theme-charcoal">
+[data-theme="charcoal"]{
+  --bg:#0d0f13; --bg-2:#11141a;
+  --surface-1:#181c24; --surface-2:#232936; --surface-3:#303848;
+  --border:rgba(255,255,255,.06); --border-strong:rgba(148,163,184,.25);
+  --text-1:#f1f5f9; --text-2:#cbd5e1; --text-3:#8794a7;
+  --primary:#3b82f6; --primary-2:#0ea5e9; --cyan:#60a5fa;
+  --primary-glow:rgba(59,130,246,.35); --accent-soft:rgba(96,165,250,.10);
+  --success:#22c55e; --warning:#f59e0b; --danger:#ef4444;
+  --hero-start:#1b2230; --hero-end:#12161e;
+}
+</style>
+
+<style id="theme-pastel">
+[data-theme="pastel"]{
+  --bg:#f3f0ff; --bg-2:#ece5ff;
+  --surface-1:#ffffff; --surface-2:#f6f2ff; --surface-3:#e7ddff;
+  --border:rgba(109,40,217,.10); --border-strong:rgba(124,58,237,.28);
+  --text-1:#231942; --text-2:#5b4b8a; --text-3:#8b7bb0;
+  --primary:#7c3aed; --primary-2:#9333ea; --cyan:#a855f7;
+  --primary-glow:rgba(124,58,237,.20); --accent-soft:rgba(168,85,247,.10);
+  --success:#059669; --warning:#d97706; --danger:#dc2626;
+  --hero-start:#ffffff; --hero-end:#f0e9ff;
+}
+</style>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text-1);font-family:var(--font-body);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg);transition:background-color .3s ease}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,var(--primary-glow),transparent 55%);pointer-events:none;z-index:0;opacity:.28}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+button,select,input{font-family:inherit}
+button{cursor:pointer;user-select:none}
+img{display:block}
+.app{margin:0 auto;padding:14px 12px 110px;display:flex;flex-direction:column;gap:16px;max-width:1260px;position:relative;z-index:1}
+
+/* ============ Consent ============ */
+.consent-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:9999;display:none;justify-content:center;align-items:center;padding:16px}
+.consent-overlay.active{display:flex}
+.consent-card{background:var(--surface-1);border:1px solid var(--border-strong);border-radius:var(--radius-xl);padding:28px 22px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.55);max-height:90vh;overflow-y:auto;text-align:center}
+.consent-icon{width:56px;height:56px;margin:0 auto 16px;display:grid;place-items:center;border-radius:50%;background:var(--primary-glow);border:2px solid var(--primary);color:var(--primary)}
+.consent-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.consent-card h2{margin:0 0 12px;font-family:var(--font-display);font-size:18px;color:var(--text-1)}
+.consent-card>p{margin:0 0 18px;font-size:13px;color:var(--text-2);line-height:1.7}
+.consent-links{display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.consent-links a{padding:8px 16px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-full);font-size:12px;font-weight:600;color:var(--primary);text-decoration:none}
+.consent-checkbox{display:flex;gap:12px;align-items:flex-start;margin:20px 0;padding:14px;background:var(--surface-2);border:2px solid var(--border);border-radius:var(--radius-md);cursor:pointer;text-align:start}
+.consent-checkbox:has(input:checked){border-color:var(--primary);background:var(--primary-glow)}
+.consent-checkbox input{flex-shrink:0;width:20px;height:20px;margin-top:2px;accent-color:var(--primary)}
+.consent-checkbox span{font-size:12.5px;color:var(--text-1);line-height:1.5;font-weight:500}
+.consent-actions{display:flex;gap:10px;margin-top:20px}
+.consent-btn{flex:1;padding:14px;border-radius:var(--radius-full);font-weight:700;font-size:14px;border:0;transition:all .2s}
+.consent-btn.agree{background:var(--primary);color:#fff;box-shadow:0 4px 16px var(--primary-glow)}
+.consent-btn.agree:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.consent-btn.cancel{background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.closed-message{position:fixed;inset:0;background:var(--bg);display:none;justify-content:center;align-items:center;flex-direction:column;gap:20px;padding:24px;z-index:9999;text-align:center}
+.closed-message.active{display:flex}
+.closed-icon{width:80px;height:80px;border-radius:50%;background:rgba(239,68,68,.1);border:2px solid var(--danger);display:grid;place-items:center;color:var(--danger)}
+.closed-icon svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2}
+.closed-message p{font-size:15px;color:var(--text-1);font-weight:600;max-width:400px;line-height:1.6}
+.closed-message button{padding:14px 32px;background:var(--primary);color:#fff;border:0;border-radius:var(--radius-full);font-weight:700}
+
+/* ============ Topbar ============ */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex-shrink:0}
+.brand-logo{width:32px;height:32px;object-fit:contain}
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.brand-name{font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:1.5px;color:var(--text-1)}
+.brand-tag{font-family:var(--font-display);font-weight:500;font-size:9px;letter-spacing:3px;color:var(--text-3);text-transform:uppercase;margin-top:3px}
+.top-nav{display:none;gap:2px;align-items:center}
+.top-nav button{background:transparent;border:0;color:var(--text-2);font-size:12px;font-weight:600;padding:8px 10px;border-radius:var(--radius-full);transition:all var(--t-fast)}
+.top-nav button:hover{background:var(--surface-2);color:var(--text-1)}
+.topbar-actions{display:flex;gap:6px;align-items:center}
+.chip{background:var(--surface-1);border:1px solid var(--border);color:var(--text-2);padding:6px 10px;border-radius:var(--radius-full);font-size:11.5px;font-weight:600;transition:all var(--t-fast);display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+.chip:hover{background:var(--surface-2);color:var(--text-1);border-color:var(--border-strong)}
+.chip.icon{padding:0;width:36px;height:36px;justify-content:center}
+.chip.icon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip.wide{width:100%;justify-content:center;padding:12px;font-size:13px}
+.chip:disabled{opacity:.35;pointer-events:none}
+.chip.danger:not(:disabled){border-color:rgba(239,68,68,.5);color:var(--danger);background:rgba(239,68,68,.08)}
+select.chip{-webkit-appearance:none;appearance:none;height:34px}
+.lang-wrap{position:relative}
+.lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:var(--surface-1);border:1px solid var(--border-strong);border-radius:14px;padding:6px;min-width:158px;box-shadow:0 14px 34px rgba(0,0,0,.4);display:none;flex-direction:column;gap:2px;z-index:90}
+.lang-menu.open{display:flex}
+.lang-menu button{background:transparent;border:0;color:var(--text-2);padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600;text-align:start;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lang-menu button:hover{background:var(--surface-2);color:var(--text-1)}
+.lang-menu button.active{background:var(--primary-glow);color:var(--text-1)}
+
+/* ============ Hero ============ */
+.hero{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:30px;padding:22px 16px;background:linear-gradient(145deg,var(--hero-start),var(--hero-end));box-shadow:0 22px 50px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);display:flex;flex-direction:column;gap:16px}
+.hero-waves{position:absolute;inset:0;pointer-events:none;opacity:.5;overflow:hidden}
+.hero-waves svg{width:100%;height:100%;display:block}
+.hero-waves path{fill:none;stroke:var(--cyan);stroke-width:1.4;opacity:.35;filter:drop-shadow(0 0 6px var(--cyan))}
+.test-panel{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;width:100%}
+.hero-status{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%}
+.status-line{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--text-2);padding:6px 14px;background:var(--surface-2);border-radius:var(--radius-full);border:1px solid var(--border)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--text-3)}
+.live-dot.active{background:var(--success)}
+.live-dot.running{background:var(--primary);animation:pulseRing 1.6s ease-out infinite}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 var(--primary-glow)}100%{box-shadow:0 0 0 12px transparent}}
+.unit-select-wrap{display:flex;align-items:center;gap:4px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-full);padding:4px}
+.unit-select-wrap select{background:transparent;border:0;color:var(--text-1);font-family:var(--font-display);font-size:12px;font-weight:700;outline:none;cursor:pointer;padding:2px 8px}
+.unit-select-wrap select option{background:var(--surface-1);color:var(--text-1)}
+
+.stats-col{display:flex;flex-direction:column;gap:10px;width:100%;position:relative;z-index:1}
+.hero-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.h-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color var(--t-base),transform var(--t-fast)}
+.h-stat:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+.h-stat-label{font-size:10.5px;color:var(--text-3);text-transform:uppercase;font-weight:600;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+.h-stat-label svg{width:14px;height:14px;stroke:var(--primary);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.h-stat-value{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text-1);font-variant-numeric:tabular-nums;white-space:nowrap}
+.h-stat-value.flash{animation:flash .8s ease}
+@keyframes flash{35%{transform:scale(1.15);color:var(--primary)}}
+.tag-field{width:100%;display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-full);padding:12px 18px}
+.tag-field:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.tag-field svg{width:17px;height:17px;color:var(--text-3);flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2}
+.tag-field input{border:0;background:transparent;color:var(--text-1);font-size:13px;width:100%;outline:none}
+.tag-field input::placeholder{color:var(--text-3)}
+
+.gauge-col{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;position:relative;z-index:1;padding:4px 0}
+.gauge{width:clamp(220px,32vw,310px);aspect-ratio:1;position:relative;margin:0 auto;display:grid;place-items:center}
+.gauge-svg{width:100%;height:100%;overflow:visible;display:block}
+.g-ticks{fill:none;stroke:var(--text-3);stroke-width:9;stroke-dasharray:1 7;opacity:.35}
+.g-track{fill:none;stroke:var(--surface-3);stroke-width:12}
+.g-progress{fill:none;stroke:url(#gaugeGrad);stroke-width:12;stroke-linecap:round;stroke-dasharray:527.8;stroke-dashoffset:527.8;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .18s ease;filter:drop-shadow(0 0 6px var(--primary-glow))}
+.g-inner{fill:var(--surface-1);stroke:var(--border);stroke-width:1}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;padding-top:4px}
+.speed-value{font-family:var(--font-display);font-weight:700;font-size:clamp(38px,5.2vw,62px);line-height:1;letter-spacing:-2px;color:var(--text-1);font-variant-numeric:tabular-nums}
+.speed-unit{font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:4px;color:var(--text-3);text-transform:uppercase;margin-top:8px}
+
+.cta-col{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+.cta{width:100%;max-width:380px;padding:16px 20px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-full);background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 26px -8px var(--primary-glow),inset 0 1px 0 rgba(255,255,255,.22);transition:transform var(--t-fast),background var(--t-base)}
+.cta:active{transform:scale(.98)}
+.cta:disabled{opacity:.6;cursor:not-allowed}
+.cta-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cta.stop{display:none;background:linear-gradient(135deg,var(--danger),#991b1b);box-shadow:0 10px 26px -8px rgba(239,68,68,.5)}
+body[data-running="true"] .cta.start{display:none}
+body[data-running="true"] .cta.stop{display:inline-flex}
+
+/* ============ Identity ============ */
+.identity-panel{position:relative;z-index:1}
+.id-card{position:relative;border-radius:24px;padding:18px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);color:var(--text-1);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.id-card::before{content:'';position:absolute;top:-45%;right:-30%;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--primary-glow),transparent 70%);pointer-events:none}
+.id-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:relative;z-index:1}
+.id-card-brand{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:1.5px}
+.id-card-brand img{width:22px;height:22px}
+.id-card-badge{font-family:var(--font-display);font-size:11px;font-weight:700;padding:4px 10px;border-radius:var(--radius-full);background:var(--primary-glow);border:1px solid var(--primary);color:var(--text-1)}
+.id-card-body{position:relative;z-index:1;display:flex;flex-direction:column;gap:9px}
+.id-card-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:7px;border-bottom:1px dashed var(--border)}
+.id-card-row:last-child{border-bottom:0;padding-bottom:0}
+.id-card-key{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);font-weight:600;flex-shrink:0}
+.id-card-val{font-family:var(--font-display);font-size:12.5px;font-weight:700;text-align:end;line-height:1.3;max-width:70%;word-break:break-word;color:var(--text-1)}
+.id-card-val.grade{font-size:20px;color:var(--primary)}
+
+/* ============ Tabs ============ */
+.segmented{display:flex;background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-full);padding:5px;gap:4px;box-shadow:0 4px 10px rgba(0,0,0,.18);overflow-x:auto;scrollbar-width:none}
+.segmented::-webkit-scrollbar{display:none}
+.segmented button{flex:1;min-width:74px;padding:10px 8px;border:0;background:transparent;color:var(--text-2);font-size:12px;font-weight:600;border-radius:var(--radius-full);transition:all var(--t-base);white-space:nowrap}
+.segmented button.active{background:var(--primary);color:#fff;box-shadow:0 4px 12px var(--primary-glow)}
+.tab-content{display:none;flex-direction:column;gap:16px}
+.tab-content.active{display:flex;animation:tabIn .3s ease}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============ Panels ============ */
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;box-shadow:0 10px 30px -14px rgba(0,0,0,.4)}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
+.panel-title{font-size:13px;font-weight:700;color:var(--text-1);display:inline-flex;align-items:center;gap:8px}
+.panel-title svg{width:16px;height:16px;color:var(--primary);fill:none;stroke:currentColor;stroke-width:2}
+.panel-badge{font-family:var(--font-display);font-size:10px;font-weight:600;color:var(--text-3);padding:4px 8px;background:var(--surface-2);border-radius:var(--radius-full);border:1px solid var(--border)}
+
+/* Graph */
+.graph-wrap{position:relative;width:100%;height:190px;border-radius:var(--radius-md);background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
+#graph{width:100%;height:100%;display:block;cursor:crosshair}
+.graph-empty{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--text-3);pointer-events:none;transition:opacity var(--t-base);text-align:center;padding:0 20px}
+.graph-empty.hidden{opacity:0}
+.warmup-indicator{position:absolute;top:10px;left:10px;display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--warning);background:var(--surface-1);border:1px solid rgba(245,158,11,.3);padding:4px 8px;border-radius:var(--radius-full);opacity:0;transform:translateY(-4px);transition:all var(--t-base);pointer-events:none;z-index:4}
+.warmup-indicator svg{width:12px;height:12px}
+.warmup-indicator.active{opacity:1;transform:translateY(0);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.graph-tip{display:none}
+
+/* Score */
+.score-flex{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center}
+.score-block{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.score-gauge-wrap{position:relative;width:88px;height:88px;flex-shrink:0}
+.score-gauge{width:100%;height:100%;transform:rotate(-90deg)}
+.sg-track{fill:none;stroke:var(--surface-3);stroke-width:8}
+.sg-progress{fill:none;stroke:url(#scoreGrad);stroke-width:8;stroke-linecap:round;stroke-dasharray:251.3;stroke-dashoffset:251.3;transition:stroke-dashoffset .6s ease}
+.score-value-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.score-number{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1;color:var(--text-1);font-variant-numeric:tabular-nums}
+.score-out-of{font-size:9px;color:var(--text-3);font-family:var(--font-display);font-weight:600;margin-top:1px}
+.score-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.score-info-label{display:none}
+.score-info-grade{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--text-1);line-height:1.1}
+.score-info-desc{display:none}
+.readiness-list{display:flex;flex-direction:column;gap:10px}
+.readiness-item{display:flex;flex-direction:column;gap:5px}
+.readiness-top{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;gap:8px}
+.readiness-label{color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:5px}
+.readiness-label svg{width:13px;height:13px}
+.readiness-pct{font-family:var(--font-display);font-weight:700;color:var(--text-1);font-variant-numeric:tabular-nums}
+.readiness-bar{height:7px;background:var(--surface-3);border-radius:var(--radius-full);overflow:hidden}
+.readiness-fill{height:100%;border-radius:var(--radius-full);width:0%;transition:width .7s ease,background .3s ease;background:var(--primary)}
+.readiness-fill[data-level="good"]{background:linear-gradient(90deg,var(--primary),var(--cyan))}
+.readiness-fill[data-level="avg"]{background:var(--warning)}
+.readiness-fill[data-level="bad"]{background:var(--danger)}
+
+/* Calculator */
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text-2);gap:8px}
+.calc-row:last-child{border-bottom:0;padding-bottom:0}
+.calc-row:first-of-type{padding-top:0}
+.calc-val{font-family:var(--font-display);font-weight:700;color:var(--text-1);font-variant-numeric:tabular-nums;font-size:13px}
+.size-input{display:flex;gap:6px;flex:1;justify-content:flex-end}
+.size-input input{width:82px;padding:8px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-2);color:var(--text-1);font-family:var(--font-display);font-size:13px;font-weight:700;outline:none;text-align:center}
+.size-input input:focus{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-glow)}
+.size-input select{padding:8px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-2);color:var(--text-1);font-family:var(--font-display);font-size:12px;font-weight:700;outline:none;cursor:pointer;-webkit-appearance:none}
+.size-input select option{background:var(--surface-1);color:var(--text-1)}
+
+/* Metrics & scores */
+.metrics-list,.score-list{display:flex;flex-direction:column}
+.metric-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text-2)}
+.metric-row:last-child{border-bottom:0;padding-bottom:0}
+.metric-row:first-child{padding-top:0}
+.metric-row-val{font-family:var(--font-display);font-weight:700;color:var(--text-1);font-variant-numeric:tabular-nums}
+.score-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.score-item:last-child{border-bottom:0;padding-bottom:0}
+.score-item:first-child{padding-top:0}
+.score-icon{width:34px;height:34px;display:grid;place-items:center;background:var(--surface-2);border-radius:var(--radius-sm);flex-shrink:0;border:1px solid var(--border);color:var(--primary)}
+.score-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.score-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.score-label{font-size:11.5px;color:var(--text-3);font-weight:500}
+.score-value{font-size:13px;font-weight:700;color:var(--text-1)}
+
+/* Device */
+.device-note{display:flex;gap:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px}
+.device-note>svg{width:20px;height:20px;flex-shrink:0;color:var(--primary);margin-top:2px;fill:none;stroke:currentColor;stroke-width:2}
+.device-note-content{font-size:12px;color:var(--text-2);line-height:1.65}
+.device-note-content strong{color:var(--text-1);font-weight:700;display:block;margin-bottom:6px;font-size:13px}
+.device-note-content ul{margin:8px 0;padding-inline-start:18px;list-style:disc}
+.device-note-content li{margin-bottom:4px}
+.device-note-content .privacy-line{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);color:var(--success);font-weight:600;font-size:11.5px}
+.device-note-content .privacy-line svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.device-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;color:var(--text-2);gap:10px;border-bottom:1px dashed var(--border)}
+.device-row:last-child{border-bottom:0;padding-bottom:0}
+.device-row span:last-child{color:var(--text-1);font-weight:600;font-family:var(--font-display);text-align:end;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%;font-variant-numeric:tabular-nums}
+.ua-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-top:10px;display:flex;gap:10px;align-items:flex-start}
+.ua-text{flex:1;font-family:monospace;font-size:10.5px;color:var(--text-2);word-break:break-all;line-height:1.5;direction:ltr;text-align:left;max-height:60px;overflow-y:auto}
+.ua-copy{background:var(--primary);border:0;color:#fff;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+.ua-copy svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+.fp-block{display:flex;align-items:center;gap:16px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px 16px}
+.fp-score-wrap{position:relative;width:68px;height:68px;flex-shrink:0}
+.fp-score-svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fp-track{fill:none;stroke:var(--surface-3);stroke-width:6}
+.fp-fill{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transition:stroke-dashoffset .7s ease}
+.fp-num-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.fp-num{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--text-1)}
+.fp-info{flex:1;min-width:0}
+.fp-info-label{font-size:10.5px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px}
+.fp-info-level{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-1);margin-bottom:4px}
+.fp-info-desc{font-size:11px;color:var(--text-2);line-height:1.4}
+.fp-signals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fp-signal{font-size:10px;padding:4px 8px;background:var(--primary-glow);color:var(--text-1);border-radius:var(--radius-full);border:1px solid var(--primary);font-weight:600}
+
+/* History & trends */
+.history-list{display:flex;flex-direction:column;gap:10px}
+.history-empty{text-align:center;padding:30px 10px;color:var(--text-3);font-size:13px}
+.history-item{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;position:relative}
+.history-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:16px;font-weight:700;font-family:var(--font-display);background:var(--surface-1);border:2px solid var(--surface-3);color:var(--text-1)}
+.history-avatar[data-grade="good"]{border-color:var(--success);color:var(--success)}
+.history-avatar[data-grade="avg"]{border-color:var(--warning);color:var(--warning)}
+.history-avatar[data-grade="bad"]{border-color:var(--danger);color:var(--danger)}
+.history-main{display:flex;flex-direction:column;gap:4px;min-width:0}
+.history-tag{font-size:13px;font-weight:700;color:var(--text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-tag.empty{color:var(--text-3);font-weight:500;font-style:italic}
+.history-meta{display:flex;gap:10px;align-items:center;font-size:11px;color:var(--text-3);font-family:var(--font-display);flex-wrap:wrap}
+.history-meta b{color:var(--text-2);font-weight:700}
+.history-right{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.history-speed{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--primary);font-variant-numeric:tabular-nums}
+.history-time{font-size:10px;color:var(--text-3);font-family:var(--font-display)}
+.history-item-del{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;background:transparent;border:0;color:var(--text-3);display:grid;place-items:center;opacity:.35;cursor:pointer}
+.history-item-del svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+.history-item:hover .history-item-del{opacity:1}
+.history-item-del:hover{background:rgba(239,68,68,.15);color:var(--danger)}
+.text-btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-size:11px;font-weight:600;padding:6px 12px;border-radius:var(--radius-sm);transition:all var(--t-fast)}
+.text-btn:hover{color:var(--danger);border-color:var(--danger)}
+.trend-filter{display:flex;background:var(--surface-2);border-radius:var(--radius-full);padding:4px;gap:4px;margin-bottom:14px}
+.trend-filter button{flex:1;padding:8px 4px;border:0;background:transparent;color:var(--text-2);font-size:11px;font-weight:600;border-radius:var(--radius-full)}
+.trend-filter button.active{background:var(--primary);color:#fff}
+.trend-chart-wrap{position:relative;width:100%;height:190px;border-radius:var(--radius-md);background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
+#trendChart{width:100%;height:100%;display:block}
+.trend-empty{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--text-3);text-align:center;padding:0 20px}
+.trend-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.trend-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 8px;text-align:center}
+.trend-stat-label{font-size:10px;color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.trend-stat-value{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-1);margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* Footer */
+.app-footer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ghost-btn{background:var(--surface-1);border:1px solid var(--border);color:var(--text-2);padding:10px 6px;border-radius:var(--radius-md);font-size:10.5px;font-weight:600;display:inline-flex;flex-direction:column;align-items:center;gap:4px;transition:all var(--t-fast)}
+.ghost-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.ghost-btn:hover{background:var(--surface-2);color:var(--text-1);border-color:var(--border-strong)}
+.legal-links{display:flex;justify-content:center;gap:16px;padding:6px 0 2px;flex-wrap:wrap}
+.legal-links a{font-size:11.5px;color:var(--text-3);text-decoration:none;font-weight:600;font-family:var(--font-display);display:inline-flex;align-items:center;gap:6px}
+.legal-links a:hover{color:var(--primary)}
+.legal-links a svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+.legal-links .sep{color:var(--border-strong)}
+.copyright{text-align:center;font-size:11px;color:var(--text-3);padding:6px 0 2px;font-family:var(--font-display)}
+
+/* FAB / Toast */
+.fab{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);width:58px;height:58px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px var(--primary-glow);z-index:50;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.34,1.4,.64,1)}
+.fab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2}
+.fab.visible{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.fab.running{background:linear-gradient(135deg,var(--danger),#991b1b);box-shadow:0 8px 24px rgba(239,68,68,.45)}
+.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,20px);background:var(--surface-1);color:var(--text-1);border:1px solid var(--border-strong);padding:12px 18px;border-radius:var(--radius-full);font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:300;opacity:0;pointer-events:none;transition:all .3s;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.success{border-color:var(--success);color:var(--success)}
+.toast.error{border-color:var(--warning);color:var(--warning)}
+
+/* Sheets */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:200;display:none;justify-content:center;align-items:flex-end;padding:10px}
+.sheet.active{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet-content{background:var(--surface-1);width:100%;max-width:520px;border-radius:var(--radius-xl) var(--radius-xl) 0 0;border:1px solid var(--border);max-height:88vh;display:flex;flex-direction:column;animation:sheetUp .3s cubic-bezier(.34,1.2,.64,1)}
+@keyframes sheetUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sheet-grab{width:36px;height:4px;background:var(--text-3);border-radius:2px;opacity:.4;margin:10px auto 0}
+.sheet-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
+.sheet-title{font-family:var(--font-display);font-weight:700;font-size:15px;color:var(--text-1)}
+.sheet-close{width:30px;height:30px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);font-size:18px;display:grid;place-items:center;line-height:1}
+.sheet-body{padding:18px;overflow-y:auto;flex:1}
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.field-label{display:block;font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.duration-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.duration-options button{padding:12px 4px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);border-radius:var(--radius-sm);font-size:12px;font-weight:600}
+.duration-options button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.legal-btns{display:flex;flex-direction:column;gap:10px}
+.legal-btn{width:100%;padding:14px 16px;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);border-radius:var(--radius-md);font-size:13px;font-weight:600;display:flex;align-items:center;gap:12px;text-decoration:none}
+.legal-btn svg{width:18px;height:18px;color:var(--primary);fill:none;stroke:currentColor;stroke-width:2}
+.legal-btn .arrow{margin-inline-start:auto;opacity:.5}
+.about-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px}
+.about-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.about-header svg{color:var(--primary);fill:none;stroke:currentColor;stroke-width:2}
+.about-title{font-family:var(--font-display);font-weight:700;font-size:14px;color:var(--text-1)}
+.about-version{font-family:var(--font-display);font-weight:600;font-size:12px;color:var(--cyan);margin-top:2px}
+.about-desc{margin:0;font-size:12px;color:var(--text-2);line-height:1.6}
+.dev-log{background:#000;color:var(--cyan);font-family:monospace;font-size:11px;padding:14px;border-radius:var(--radius-md);direction:ltr;text-align:left;max-height:340px;overflow-y:auto;white-space:pre-wrap;line-height:1.55;border:1px solid var(--border)}
+.api-section{direction:ltr;text-align:left}
+.api-endpoint{background:var(--surface-2);color:var(--primary);padding:12px;border-radius:var(--radius-sm);font-family:monospace;font-size:12px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--border)}
+.api-endpoint code{flex:1;word-break:break-all}
+.api-copy-btn{background:var(--primary);color:#fff;border:0;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:700}
+.api-info{color:var(--text-2);font-size:12px;line-height:1.6;margin-top:10px}
+.api-example{background:var(--surface-2);padding:12px;border-radius:var(--radius-sm);margin-top:10px;font-family:monospace;font-size:11px;color:var(--text-1);overflow-x:auto;white-space:pre;border:1px solid var(--border)}
+
+/* Theme & Style grid */
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.theme-card{background:var(--surface-2);border:2px solid var(--border);border-radius:var(--radius-md);padding:12px;text-align:center;transition:all var(--t-fast);width:100%;font:inherit;color:inherit}
+.theme-card:hover{border-color:var(--border-strong)}
+.theme-card.active{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.theme-swatch{display:flex;gap:5px;justify-content:center;margin-bottom:9px}
+.theme-swatch span{width:22px;height:22px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.25);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.theme-name{font-size:12px;font-weight:700;color:var(--text-1)}
+.style-grid{display:flex;flex-direction:column;gap:10px}
+.style-card{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;background:var(--surface-2);border:2px solid var(--border);border-radius:var(--radius-md);padding:10px;text-align:start;transition:all var(--t-fast);width:100%;font:inherit;color:inherit}
+.style-card:hover{border-color:var(--border-strong)}
+.style-card.active{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-glow)}
+.style-preview{position:relative;width:100%;height:66px;border-radius:12px;background:linear-gradient(135deg,var(--surface-2),var(--surface-1));border:1px solid var(--border);overflow:hidden;flex-shrink:0}
+.style-preview .sp-gauge{position:absolute;left:50%;top:50%;width:34px;height:34px;border:3px solid var(--primary);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--primary-glow)}
+.style-preview .sp-line{position:absolute;width:22px;height:5px;border-radius:4px;background:var(--surface-3)}
+.style-preview .sp-line.l1{left:8px;top:18px}
+.style-preview .sp-line.l2{right:8px;top:18px}
+.style-preview .sp-bar{position:absolute;left:50%;bottom:7px;width:26px;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--primary),var(--cyan));transform:translateX(-50%)}
+.sp-enterprise .sp-gauge{left:28%}
+.sp-enterprise .sp-line.l1{right:8px;left:auto;top:14px;width:34px}
+.sp-enterprise .sp-line.l2{right:8px;left:auto;top:26px;width:26px}
+.sp-enterprise .sp-bar{left:auto;right:8px;transform:none;width:34px}
+.sp-neon .sp-gauge{box-shadow:0 0 18px var(--cyan)}
+.style-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.style-name{font-size:13px;font-weight:700;color:var(--text-1)}
+.style-desc{font-size:11.5px;color:var(--text-3);line-height:1.45}
+
+/* ============ STYLE: STANDARD (Layout of Image 1) ============ */
+@media (min-width:901px){
+  [data-style="standard"] .top-nav{display:flex}
+  [data-style="standard"] .hero{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);
+    gap:22px;align-items:center;padding:34px 30px
+  }
+  [data-style="standard"] .test-panel{
+    display:grid;grid-template-columns:minmax(190px,.78fr) minmax(0,1.22fr);
+    grid-template-areas:"stats status" "stats gauge" "stats cta";
+    gap:8px 22px;align-items:center
+  }
+  [data-style="standard"] .hero-status{grid-area:status;justify-self:center;flex-direction:column;gap:10px;justify-content:center;align-items:center}
+  [data-style="standard"] .stats-col{grid-area:stats;align-self:center}
+  [data-style="standard"] .hero-stats-grid{grid-template-columns:1fr;gap:8px}
+  [data-style="standard"] .h-stat{flex-direction:row;justify-content:space-between;padding:12px 14px}
+  [data-style="standard"] .gauge-col{grid-area:gauge;padding:2px 0}
+  [data-style="standard"] .gauge{width:clamp(260px,24vw,330px)}
+  [data-style="standard"] .cta-col{grid-area:cta;justify-self:center}
+  [data-style="standard"] .identity-panel{align-self:center}
+}
+
+/* ============ STYLE: NEON (Layout of Image 2) ============ */
+[data-style="neon"] .hero{border-color:var(--border-strong);box-shadow:0 26px 70px -30px var(--primary-glow),inset 0 1px 0 rgba(255,255,255,.08)}
+[data-style="neon"] .hero-waves{opacity:.95}
+[data-style="neon"] .hero-waves path{stroke-width:1.8;opacity:.6}
+[data-style="neon"] .h-stat,[data-style="neon"] .tag-field,[data-style="neon"] .id-card{background:color-mix(in srgb,var(--surface-2) 78%,transparent);backdrop-filter:blur(8px)}
+[data-style="neon"] .gauge{width:clamp(230px,34vw,330px)}
+[data-style="neon"] .g-progress{filter:drop-shadow(0 0 10px var(--cyan))}
+[data-style="neon"] .speed-value{text-shadow:0 0 24px var(--primary-glow)}
+@media (min-width:901px){
+  [data-style="neon"] .hero{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,290px);
+    gap:18px;padding:30px 28px 34px;align-items:center
+  }
+  [data-style="neon"] .test-panel{
+    display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.3fr);
+    grid-template-areas:"stats status" "stats gauge" "stats cta";
+    gap:8px 18px;align-items:center
+  }
+  [data-style="neon"] .hero-status{grid-area:status;justify-self:center;flex-direction:column;gap:10px;justify-content:center;align-items:center}
+  [data-style="neon"] .stats-col{grid-area:stats;align-self:center}
+  [data-style="neon"] .hero-stats-grid{grid-template-columns:1fr;gap:8px}
+  [data-style="neon"] .h-stat{flex-direction:row;justify-content:space-between;padding:12px 14px}
+  [data-style="neon"] .gauge-col{grid-area:gauge}
+  [data-style="neon"] .cta-col{grid-area:cta;justify-self:center}
+  [data-style="neon"] .identity-panel{align-self:center}
+}
+
+/* ============ STYLE: ENTERPRISE (Layout of Image 3) ============ */
+[data-style="enterprise"] .hero-waves{display:none}
+@media (min-width:901px){
+  [data-style="enterprise"] .hero{
+    display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);
+    gap:16px;padding:0;background:transparent;border:0;box-shadow:none;overflow:visible
+  }
+  [data-style="enterprise"] .test-panel{
+    background:linear-gradient(150deg,var(--surface-1),var(--surface-2));
+    border:1px solid var(--border);border-radius:26px;padding:22px;
+    display:grid;grid-template-columns:minmax(210px,.9fr) minmax(0,1.1fr);
+    grid-template-areas:"status status" "gauge stats" "gauge cta";
+    gap:10px 20px;align-items:center;position:relative;overflow:hidden;
+    box-shadow:0 18px 46px -24px rgba(0,0,0,.5)
+  }
+  [data-style="enterprise"] .test-panel::before{
+    content:'';position:absolute;inset:auto -20% -50% -20%;height:70%;
+    background:radial-gradient(ellipse at 30% 50%,var(--primary-glow),transparent 60%);pointer-events:none
+  }
+  [data-style="enterprise"] .hero-status{grid-area:status;width:100%;justify-content:space-between;flex-direction:row}
+  [data-style="enterprise"] .gauge-col{grid-area:gauge}
+  [data-style="enterprise"] .gauge{width:clamp(220px,21vw,290px)}
+  [data-style="enterprise"] .stats-col{grid-area:stats;width:100%}
+  [data-style="enterprise"] .hero-stats-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  [data-style="enterprise"] .h-stat{padding:10px 6px}
+  [data-style="enterprise"] .cta-col{grid-area:cta;width:100%;justify-self:stretch;align-items:stretch}
+  [data-style="enterprise"] .cta{max-width:none}
+  [data-style="enterprise"] .identity-panel{align-self:stretch;display:flex;flex-direction:column}
+  [data-style="enterprise"] .identity-panel .id-card{flex:1;display:flex;flex-direction:column}
+  [data-style="enterprise"] .identity-panel .id-card-body{flex:1;justify-content:space-between}
+}
+
+/* ============ Responsive ============ */
+@media (max-width:900px){
+  .hero,[data-style] .hero{
+    display:flex!important;flex-direction:column;gap:16px;padding:20px 15px
+  }
+  .test-panel{display:flex!important;flex-direction:column;gap:14px;width:100%}
+  .hero-status{order:0;width:100%;justify-content:space-between;flex-direction:row}
+  .gauge-col{order:1;width:100%}
+  .cta-col{order:2;width:100%}
+  .stats-col{order:3;width:100%}
+  .identity-panel{order:4;width:100%}
+  .hero-stats-grid{grid-template-columns:repeat(3,1fr)!important;gap:8px}
+  .h-stat{flex-direction:column!important;padding:12px 6px!important}
+  .gauge{width:clamp(210px,58vw,280px)}
+  .score-flex{grid-template-columns:82px minmax(0,1fr);gap:10px}
+  .score-gauge-wrap{width:78px;height:78px}
+}
+@media (max-width:400px){
+  .history-item{grid-template-columns:38px 1fr auto;padding:10px}
+  .history-avatar{width:38px;height:38px;font-size:15px}
+  .app-footer{grid-template-columns:repeat(2,1fr)}
+  .segmented button{font-size:11px;min-width:68px;padding:9px 6px}
+  .score-flex{grid-template-columns:1fr}
+  .score-block{flex-direction:row;justify-content:center}
+  .brand-name{font-size:14px}
+  .consent-actions{flex-direction:column-reverse}
+}
+@media (min-width:901px){
+  .sheet{align-items:center}
+  .sheet-content{border-radius:var(--radius-xl);max-width:640px;max-height:85vh}
+  .tab-content[data-tab="overview"].active{
+    display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:16px;align-items:stretch
+  }
+  .graph-wrap{height:210px}
+  .tab-content[data-tab="details"].active{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .tab-content[data-tab="device"].active{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+  .device-note{grid-column:1/-1}
+  .trend-chart-wrap{height:260px}
+  .fab{bottom:28px;left:auto;right:28px;transform:translateX(0) translateY(80px);width:62px;height:62px}
+  .fab.visible{transform:translateX(0) translateY(0)}
+}
+@media (max-width:1023px){
+  [data-style="standard"] .top-nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+
+<!-- Consent -->
+<div class="consent-overlay" id="consentModal">
+  <div class="consent-card">
+    <div class="consent-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <h2 data-i18n="consentTitle">Before you start</h2>
+    <p data-i18n="consentText">Please read and review the following terms and policies before using the tool.</p>
+    <div class="consent-links">
+      <a href="./privacy.html" target="_blank" rel="noopener"><span data-i18n="privacyTitle">Privacy Policy</span></a>
+      <a href="./terms.html" target="_blank" rel="noopener"><span data-i18n="termsTitle">Terms of Use</span></a>
+    </div>
+    <label class="consent-checkbox" for="consentCheckbox">
+      <input type="checkbox" id="consentCheckbox">
+      <span data-i18n="consentCheckLabel">I have read all terms and policies related to Techovia Speed Test and agree to them</span>
+    </label>
+    <div class="consent-actions">
+      <button id="consentCancel" class="consent-btn cancel" data-i18n="consentCancel">Cancel</button>
+      <button id="consentAgree" class="consent-btn agree" disabled data-i18n="consentAgree">Agree</button>
+    </div>
+  </div>
+</div>
+
+<div class="closed-message" id="closedMessage">
+  <div class="closed-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+  <p data-i18n="consentClosed">Tool closed. Cannot be used without agreeing to the terms.</p>
+  <button onclick="location.reload()" data-i18n="consentRetry">Retry</button>
+</div>
+
+<div class="app">
+  <!-- Topbar -->
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Techovia">
+      <img class="brand-logo" src="./assets/logo.svg" alt="Techovia" width="32" height="32">
+      <div class="brand-text"><span class="brand-name">TECHOVIA</span><span class="brand-tag" data-i18n="brandTag">Speed Test</span></div>
+    </a>
+    <nav class="top-nav" aria-label="Primary">
+      <button data-nav="top" data-i18n="navHome">Home</button>
+      <button data-nav="start" data-i18n="navSpeed">Speed Test</button>
+      <button data-nav="tab:overview" data-i18n="navScore">Connection Score</button>
+      <button data-nav="tab:device" data-i18n="navDevice">Your Device</button>
+      <button data-nav="tab:history" data-i18n="navHistory">History</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="chip icon" id="styleBtn" aria-label="Styles" data-i18n-aria="stylesTitle">
+        <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+      </button>
+      <div class="lang-wrap">
+        <button class="chip icon" id="langBtn" aria-label="Language" data-i18n-aria="language">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        </button>
+        <div class="lang-menu" id="langMenu"></div>
+      </div>
+      <button class="chip icon" id="themeBtn" aria-label="Appearance" data-i18n-aria="appearance">
+        <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.6-.4-1.1a1.6 1.6 0 0 1 1.6-1.6h2c3 0 5.6-2.5 5.6-5.6C21.9 6 17.4 2 12 2z"/></svg>
+      </button>
+      <button class="chip icon" id="settingsBtn" aria-label="Settings" data-i18n-aria="settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="chip icon danger" id="powerBtn" aria-label="Stop" data-i18n-aria="stopTest" disabled>
+        <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-waves" aria-hidden="true">
+      <svg viewBox="0 0 1200 400" preserveAspectRatio="none">
+        <path d="M0,230 C200,120 400,320 600,200 C800,80 1000,280 1200,160"/>
+        <path d="M0,280 C180,180 380,360 580,250 C780,140 980,330 1200,220"/>
+        <path d="M0,180 C220,80 420,260 620,150 C820,40 1020,240 1200,120"/>
+      </svg>
+    </div>
+    <div class="test-panel">
+      <div class="hero-status">
+        <div class="status-line"><span class="live-dot" id="liveDot"></span><span id="statusText" data-i18n="ready">Ready to test</span></div>
+        <div class="unit-select-wrap">
+          <select id="unitSelect" aria-label="Unit"><option value="MB/s">MB/s</option><option value="Mbps">Mbps</option></select>
+        </div>
+      </div>
+
+      <div class="stats-col">
+        <div class="hero-stats-grid">
+          <div class="h-stat">
+            <span class="h-stat-label"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span data-i18n="qsPing">Ping</span></span>
+            <span class="h-stat-value" id="ping">-</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-label"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span data-i18n="qsUpload">Upload</span></span>
+            <span class="h-stat-value" id="up">-</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-label"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span data-i18n="qsJitter">Jitter</span></span>
+            <span class="h-stat-value" id="jitter">-</span>
+          </div>
+        </div>
+        <div class="tag-field">
+          <svg viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <input type="text" id="tagInput" maxlength="40" data-i18n-placeholder="tagPlaceholder" placeholder="Add a tag (e.g. Home Wi-Fi)">
+        </div>
+      </div>
+
+      <div class="gauge-col">
+        <div class="gauge" id="gauge">
+          <svg class="gauge-svg" viewBox="0 0 220 220" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--primary)"/>
+                <stop offset="100%" stop-color="var(--cyan)"/>
+              </linearGradient>
+            </defs>
+            <circle class="g-ticks" cx="110" cy="110" r="98"/>
+            <circle class="g-inner" cx="110" cy="110" r="68"/>
+            <circle class="g-track" cx="110" cy="110" r="84"/>
+            <circle class="g-progress" id="gaugeProgress" cx="110" cy="110" r="84"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="speed-value" id="speed">0.00</div>
+            <div class="speed-unit" id="statusUnit">MB/s</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-col">
+        <button class="cta start" id="btnStart">
+          <span class="cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+          <span data-i18n="btnStart">Start Test</span>
+        </button>
+        <button class="cta stop" id="btnStop">
+          <span class="cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></span>
+          <span data-i18n="stopTestLabel">Stop Test</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Identity -->
+    <aside class="identity-panel" id="idCard">
+      <div class="id-card">
+        <div class="id-card-head">
+          <div class="id-card-brand"><img src="./assets/logo.svg" alt=""><span>TECHOVIA</span></div>
+          <span class="id-card-badge" id="idCardBadge">--</span>
+        </div>
+        <div class="id-card-body">
+          <div class="id-card-row"><span class="id-card-key" data-i18n="netISP">ISP</span><span class="id-card-val" id="idCardISP">-</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="netLocation">Location</span><span class="id-card-val" id="idCardLocation">-</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="netIP">IP</span><span class="id-card-val" id="idCardIP">-</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="netIPType">IP Type</span><span class="id-card-val" id="idCardIPType">-</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="netConnType">Connection</span><span class="id-card-val" id="idCardConnType">-</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="netEffectType">Effective</span><span class="id-card-val" id="idCardEffectType">-</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="netServer">Server</span><span class="id-card-val">Cloudflare</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="idSpeed">Speed</span><span class="id-card-val" id="idCardSpeed">-- MB/s</span></div>
+          <div class="id-card-row"><span class="id-card-key" data-i18n="idGrade">Grade</span><span class="id-card-val grade" id="idCardGrade">--</span></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="segmented" role="tablist" aria-label="Sections">
+    <button data-tab="overview" class="active" role="tab" data-i18n="tabOverview">Overview</button>
+    <button data-tab="details" role="tab" data-i18n="tabDetails">Details</button>
+    <button data-tab="device" role="tab" data-i18n="tabDevice">Your Device</button>
+    <button data-tab="trends" role="tab" data-i18n="tabTrends">Trends</button>
+    <button data-tab="history" role="tab" data-i18n="tabHistory">History</button>
+  </nav>
+
+  <!-- OVERVIEW -->
+  <section class="tab-content active" data-tab="overview">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="graphTitle">Live speed curve</span><span class="panel-badge" id="graphLabel">MB/s</span></div>
+      <div class="graph-wrap" id="graphWrap">
+        <canvas id="graph" role="img" aria-label="Speed graph"></canvas>
+        <div class="graph-empty" id="graphEmpty" data-i18n="graphEmpty">Start the test to see the graph</div>
+        <div class="warmup-indicator" id="warmupIndicator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="warmup">Warm-up</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="calcTitle">Download time calculator</span></div>
+      <div class="calc-row"><span data-i18n="time1gb">1GB download time:</span><span class="calc-val" id="time1gb">--:--</span></div>
+      <div class="calc-row calc-row-input"><span data-i18n="customSize">Custom size:</span>
+        <div class="size-input">
+          <input type="number" id="sizeInput" value="1000" min="0.01" step="any" inputmode="decimal" aria-label="Custom size">
+          <select id="sizeUnit" aria-label="Unit"><option value="0.0009765625">KB</option><option value="1" selected>MB</option><option value="1024">GB</option><option value="1048576">TB</option></select>
+        </div>
+      </div>
+      <div class="calc-row"><span data-i18n="customTime">Estimated time:</span><span class="calc-val" id="customTime">--:--</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="scoreTitle">Connection score</span><span class="panel-badge" data-i18n="scoreBadge">/100</span></div>
+      <div class="score-flex">
+        <div class="score-block">
+          <div class="score-gauge-wrap">
+            <svg class="score-gauge" viewBox="0 0 100 100" aria-hidden="true">
+              <defs><linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--primary)"/><stop offset="100%" stop-color="var(--cyan)"/></linearGradient></defs>
+              <circle class="sg-track" cx="50" cy="50" r="40"/>
+              <circle class="sg-progress" id="scoreProgress" cx="50" cy="50" r="40"/>
+            </svg>
+            <div class="score-value-wrap"><div class="score-number" id="scoreNumber">--</div><div class="score-out-of">/100</div></div>
+          </div>
+          <div class="score-info"><span class="score-info-grade" id="scoreGrade">--</span></div>
+        </div>
+        <div class="readiness-list">
+          <div class="readiness-item"><div class="readiness-top"><span class="readiness-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span data-i18n="readinessStreaming">Streaming</span></span><span class="readiness-pct" id="rdStreamingPct">--%</span></div><div class="readiness-bar"><div class="readiness-fill" id="rdStreamingFill"></div></div></div>
+          <div class="readiness-item"><div class="readiness-top"><span class="readiness-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg><span data-i18n="readinessGaming">Gaming</span></span><span class="readiness-pct" id="rdGamingPct">--%</span></div><div class="readiness-bar"><div class="readiness-fill" id="rdGamingFill"></div></div></div>
+          <div class="readiness-item"><div class="readiness-top"><span class="readiness-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i18n="readinessCalls">Calls</span></span><span class="readiness-pct" id="rdCallsPct">--%</span></div><div class="readiness-bar"><div class="readiness-fill" id="rdCallsFill"></div></div></div>
+          <div class="readiness-item"><div class="readiness-top"><span class="readiness-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="readinessDownload">Download</span></span><span class="readiness-pct" id="rdDownloadPct">--%</span></div><div class="readiness-bar"><div class="readiness-fill" id="rdDownloadFill"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="tab-content" data-tab="details">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="advMetrics">Advanced metrics</span></div>
+      <div class="metrics-list">
+        <div class="metric-row"><span data-i18n="stab">Stability</span><span class="metric-row-val" id="stability">-</span></div>
+        <div class="metric-row"><span data-i18n="noise">Noise</span><span class="metric-row-val" id="noise">-</span></div>
+        <div class="metric-row"><span data-i18n="bloat">Bufferbloat</span><span class="metric-row-val" id="bufferbloat">-</span></div>
+        <div class="metric-row"><span data-i18n="jitterPct">Speed jitter</span><span class="metric-row-val" id="jitterPct">-</span></div>
+        <div class="metric-row"><span data-i18n="qsMos">MOS</span><span class="metric-row-val" id="mos">-</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="usageQuality">Usage quality score</span></div>
+      <div class="score-list">
+        <div class="score-item"><div class="score-icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg></div><div class="score-body"><span class="score-label" data-i18n="gaming">Competitive gaming</span><span class="score-value" id="scoreGaming">-</span></div></div>
+        <div class="score-item"><div class="score-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="score-body"><span class="score-label" data-i18n="stream">Video streaming</span><span class="score-value" id="scoreStream">-</span></div></div>
+        <div class="score-item"><div class="score-icon"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><div class="score-body"><span class="score-label" data-i18n="videoSpeed">Video playback speed</span><span class="score-value" id="videoSpeed">-</span></div></div>
+        <div class="score-item"><div class="score-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></svg></div><div class="score-body"><span class="score-label" data-i18n="videoRes">Suitable video resolution</span><span class="score-value" id="videoResolution">-</span></div></div>
+        <div class="score-item"><div class="score-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="score-body"><span class="score-label" data-i18n="calls">Video calls</span><span class="score-value" id="scoreCalls">-</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEVICE -->
+  <section class="tab-content" data-tab="device">
+    <div class="device-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <div class="device-note-content">
+        <strong data-i18n="deviceNoteTitle">Why do we show this?</strong>
+        <span data-i18n="deviceNoteBody">Your browser reveals this to every site you visit. We show it so you can:</span>
+        <ul><li data-i18n="deviceNoteItem1">See what your browser exposes without consent</li><li data-i18n="deviceNoteItem2">Compare privacy between browsers</li><li data-i18n="deviceNoteItem3">Choose a more secure browser</li><li data-i18n="deviceNoteItem4">Reduce your device fingerprint</li></ul>
+        <div class="privacy-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="deviceNotePrivacy">We don't collect, store, or send this — it's read locally only.</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="deviceGroupDevice">Device & Browser</span></div>
+      <div class="device-row"><span data-i18n="deviceType">Device type</span><span id="devType">-</span></div>
+      <div class="device-row"><span data-i18n="deviceModel">Model</span><span id="devModel">-</span></div>
+      <div class="device-row"><span data-i18n="deviceOS">OS</span><span id="devOS">-</span></div>
+      <div class="device-row"><span data-i18n="deviceBrowser">Browser</span><span id="devBrowser">-</span></div>
+      <div class="device-row"><span data-i18n="deviceBrowserVer">Browser version</span><span id="devBrowserVer">-</span></div>
+      <div class="device-row"><span data-i18n="deviceLang">Preferred language</span><span id="devLang">-</span></div>
+      <div class="device-row"><span data-i18n="devicePlatform">Platform</span><span id="devPlatform">-</span></div>
+      <div class="ua-box"><div class="ua-text" id="devUA">-</div><button class="ua-copy" id="copyUA" aria-label="Copy User Agent"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="deviceGroupUA">Advanced UA Hints</span></div>
+      <div class="device-row"><span data-i18n="uaArch">Architecture</span><span id="uaArch">-</span></div>
+      <div class="device-row"><span data-i18n="uaBitness">Bitness</span><span id="uaBitness">-</span></div>
+      <div class="device-row"><span data-i18n="uaModel">Exact model</span><span id="uaModel">-</span></div>
+      <div class="device-row"><span data-i18n="uaPlatformVer">Platform version</span><span id="uaPlatformVer">-</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="deviceGroupScreen">Screen & Display</span></div>
+      <div class="device-row"><span data-i18n="screenRes">Screen resolution</span><span id="scrRes">-</span></div>
+      <div class="device-row"><span data-i18n="screenAvail">Available area</span><span id="scrAvail">-</span></div>
+      <div class="device-row"><span data-i18n="screenViewport">Viewport</span><span id="scrViewport">-</span></div>
+      <div class="device-row"><span data-i18n="screenDPR">Pixel ratio</span><span id="scrDPR">-</span></div>
+      <div class="device-row"><span data-i18n="screenDepth">Color depth</span><span id="scrDepth">-</span></div>
+      <div class="device-row"><span data-i18n="screenOrient">Orientation</span><span id="scrOrient">-</span></div>
+      <div class="device-row"><span data-i18n="screenTouch">Touch support</span><span id="scrTouch">-</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="deviceGroupHW">Hardware (approximate)</span></div>
+      <div class="device-row"><span data-i18n="hwCPU">CPU cores</span><span id="hwCPU">-</span></div>
+      <div class="device-row"><span data-i18n="hwRAM">Device memory</span><span id="hwRAM">-</span></div>
+      <div class="device-row"><span data-i18n="hwStorage">Storage estimate</span><span id="hwStorage">-</span></div>
+      <div class="device-row"><span data-i18n="hwBattery">Battery</span><span id="hwBattery">-</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="deviceGroupGPU">Graphics (WebGL)</span></div>
+      <div class="device-row"><span data-i18n="gpuSupported">WebGL supported</span><span id="gpuSupported">-</span></div>
+      <div class="device-row"><span data-i18n="gpuVendor">GPU vendor</span><span id="gpuVendor">-</span></div>
+      <div class="device-row"><span data-i18n="gpuRenderer">GPU renderer</span><span id="gpuRenderer">-</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="deviceGroupPrivacy">System & Privacy Signals</span></div>
+      <div class="device-row"><span data-i18n="privTZ">Timezone</span><span id="privTZ">-</span></div>
+      <div class="device-row"><span data-i18n="privLocale">Locale</span><span id="privLocale">-</span></div>
+      <div class="device-row"><span data-i18n="privDNT">Do Not Track</span><span id="privDNT">-</span></div>
+      <div class="device-row"><span data-i18n="privCookies">Cookies</span><span id="privCookies">-</span></div>
+      <div class="device-row"><span data-i18n="privLS">Local storage</span><span id="privLS">-</span></div>
+      <div class="device-row"><span data-i18n="privSS">Session storage</span><span id="privSS">-</span></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="deviceGroupFP">Browser Fingerprint</span></div>
+      <div class="fp-block">
+        <div class="fp-score-wrap"><svg class="fp-score-svg" viewBox="0 0 64 64" aria-hidden="true"><circle class="fp-track" cx="32" cy="32" r="28"/><circle class="fp-fill" id="fpFill" cx="32" cy="32" r="28"/></svg><div class="fp-num-wrap"><div class="fp-num" id="fpNum">--</div></div></div>
+        <div class="fp-info"><div class="fp-info-label" data-i18n="fpLevelLabel">Exposure level</div><div class="fp-info-level" id="fpLevel">--</div><div class="fp-info-desc" id="fpDesc">—</div><div class="fp-signals" id="fpSignals"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDS -->
+  <section class="tab-content" data-tab="trends">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="trendsTitle">Speed trend</span><span class="panel-badge" id="trendUnitBadge">MB/s</span></div>
+      <div class="trend-filter" id="trendFilter">
+        <button data-days="1" class="active" data-i18n="trendToday">Today</button>
+        <button data-days="7" data-i18n="trend7">7 days</button>
+        <button data-days="30" data-i18n="trend30">30 days</button>
+        <button data-days="0" data-i18n="trendAll">All</button>
+      </div>
+      <div class="trend-chart-wrap"><canvas id="trendChart" role="img" aria-label="Trend chart"></canvas><div class="trend-empty" id="trendEmpty" data-i18n="trendNoData">Not enough data</div></div>
+      <div class="trend-summary">
+        <div class="trend-stat"><div class="trend-stat-label" data-i18n="trendAvg">Average</div><div class="trend-stat-value" id="trendAvgVal">-</div></div>
+        <div class="trend-stat"><div class="trend-stat-label" data-i18n="trendBest">Best</div><div class="trend-stat-value" id="trendBestVal">-</div></div>
+        <div class="trend-stat"><div class="trend-stat-label" data-i18n="trendCount">Tests</div><div class="trend-stat-value" id="trendCountVal">-</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="tab-content" data-tab="history">
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title" data-i18n="historyTitle">Recent tests</span><button class="text-btn" id="clearHistory" data-i18n="clearAll">Clear all</button></div>
+      <div class="history-list" id="historyList"><div class="history-empty" data-i18n="noHistory">No history yet</div></div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <button class="ghost-btn" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg><span data-i18n="share">Share</span></button>
+    <button class="ghost-btn" id="shareImageBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span data-i18n="image">Image</span></button>
+    <button class="ghost-btn" id="copyBtn"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><span data-i18n="copy">Copy</span></button>
+    <button class="ghost-btn" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-i18n="export">JSON</span></button>
+  </footer>
+  <nav class="legal-links" aria-label="Legal">
+    <a href="./privacy.html"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="privacyTitle">Privacy Policy</span></a>
+    <span class="sep">•</span>
+    <a href="./terms.html"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="13" y2="11"/></svg><span data-i18n="termsTitle">Terms of Use</span></a>
+  </nav>
+  <div class="copyright" data-i18n="copyright">© 2026 All rights reserved to Techovia Developer</div>
+</div>
+
+<button class="fab" id="fab" aria-label="Start"><span class="fab-icon" id="fabIcon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span></button>
+
+<!-- SETTINGS SHEET -->
+<div class="sheet" id="settingsSheet" data-sheet="settings">
+  <div class="sheet-content">
+    <div class="sheet-grab"></div>
+    <div class="sheet-header"><span class="sheet-title" data-i18n="settings">Settings</span><button class="sheet-close" data-close="settings">×</button></div>
+    <div class="sheet-body">
+      <div class="field"><label class="field-label" data-i18n="durationLabel">Download test duration</label>
+        <div class="duration-options" id="durationOptions">
+          <button data-duration="10">10s</button>
+          <button data-duration="15">15s</button>
+          <button data-duration="30" class="active">30s</button>
+          <button data-duration="60">60s</button>
+        </div>
+      </div>
+      <div class="field"><label class="field-label" data-i18n="devTools">Developer tools</label><button class="chip wide" data-open="dev"><span data-i18n="openDev">Open developer log</span></button></div>
+      <div class="field"><label class="field-label" data-i18n="apiLabel">Mini API</label><button class="chip wide" data-open="api"><span data-i18n="viewApi">View API docs</span></button></div>
+      <div class="field"><label class="field-label" data-i18n="legalLabel">Legal</label>
+        <div class="legal-btns">
+          <a class="legal-btn" href="./privacy.html"><span data-i18n="privacyTitle">Privacy Policy</span></a>
+          <a class="legal-btn" href="./terms.html"><span data-i18n="termsTitle">Terms of Use</span></a>
+        </div>
+      </div>
+      <div class="field"><label class="field-label" data-i18n="aboutLabel">About</label>
+        <div class="about-card">
+          <div class="about-header"><div><div class="about-title">Techovia Speed Test</div><div class="about-version">V12</div></div></div>
+          <p class="about-desc" data-i18n="aboutDesc">A professional tool for measuring real internet speed with high precision, running entirely in the browser without collecting any data.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- THEME SHEET -->
+<div class="sheet" id="themeSheet" data-sheet="theme">
+  <div class="sheet-content">
+    <div class="sheet-grab"></div>
+    <div class="sheet-header"><span class="sheet-title" data-i18n="appearance">Appearance</span><button class="sheet-close" data-close="theme">×</button></div>
+    <div class="sheet-body"><div class="theme-grid" id="themeGrid"></div></div>
+  </div>
+</div>
+
+<!-- STYLE SHEET -->
+<div class="sheet" id="styleSheet" data-sheet="style">
+  <div class="sheet-content">
+    <div class="sheet-grab"></div>
+    <div class="sheet-header"><span class="sheet-title" data-i18n="stylesTitle">Layout styles</span><button class="sheet-close" data-close="style">×</button></div>
+    <div class="sheet-body"><div class="style-grid" id="styleGrid"></div></div>
+  </div>
+</div>
+
+<!-- DEV SHEET -->
+<div class="sheet" id="devSheet" data-sheet="dev">
+  <div class="sheet-content">
+    <div class="sheet-grab"></div>
+    <div class="sheet-header"><span class="sheet-title" data-i18n="devTitle">Developer Console</span><button class="sheet-close" data-close="dev">×</button></div>
+    <div class="sheet-body"><div class="dev-log" id="devPanel">Log initialized...</div></div>
+  </div>
+</div>
+
+<!-- API SHEET -->
+<div class="sheet" id="apiSheet" data-sheet="api">
+  <div class="sheet-content">
+    <div class="sheet-grab"></div>
+    <div class="sheet-header"><span class="sheet-title" data-i18n="apiTitle">Techovia Mini API</span><button class="sheet-close" data-close="api">×</button></div>
+    <div class="sheet-body">
+      <div class="api-section">
+        <div class="api-info"><strong>Access Test Results Programmatically</strong><br>Retrieve the latest results from the browser console.</div>
+        <div class="api-endpoint"><code>window.TechoviaAPI.results</code><button class="api-copy-btn" data-copy="window.TechoviaAPI.results">Copy</button></div>
+        <div class="api-info"><strong>Methods:</strong></div>
+        <div class="api-example">window.TechoviaAPI.results
+window.TechoviaAPI.history
+window.TechoviaAPI.device
+window.TechoviaAPI.netInfo
+window.TechoviaAPI.start()
+window.TechoviaAPI.stop()</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= Helpers ================= */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const clamp = (v,a,b)=>Math.min(b,Math.max(a,v));
+const pad2 = n => String(n).padStart(2,'0');
+const safeParse = (str,fallback)=>{ try{ const v=JSON.parse(str); return v==null?fallback:v; }catch(e){ return fallback; } };
+const escapeHtml = s => String(s).replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+/* ================= Translations ================= */
+const I18N = {
+  en: {
+    consentTitle:'Before you start', consentText:'Please read and review the following terms and policies before using the tool.',
+    privacyTitle:'Privacy Policy', termsTitle:'Terms of Use',
+    consentCheckLabel:'I have read all terms and policies related to Techovia Speed Test and agree to them',
+    consentCancel:'Cancel', consentAgree:'Agree',
+    consentClosed:'Tool closed. Cannot be used without agreeing to the terms.', consentRetry:'Retry',
+    brandTag:'Speed Test', language:'Language', appearance:'Appearance', settings:'Settings', stopTest:'Stop test',
+    ready:'Ready to test', statusRunning:'Testing…', statusConnecting:'Measuring latency…', statusDownload:'Measuring download…', statusUpload:'Measuring upload…', statusDone:'Test complete', statusStopped:'Test stopped',
+    qsPing:'Ping', qsUpload:'Upload', qsJitter:'Jitter',
+    tagPlaceholder:'Add a tag (e.g. Home Wi-Fi)', btnStart:'Start Test', stopTestLabel:'Stop Test',
+    identityTitle:'Connection card', netISP:'ISP', netLocation:'Location', netIP:'IP', netIPType:'IP Type', netConnType:'Connection', netEffectType:'Effective', netServer:'Server', idSpeed:'Speed', idGrade:'Grade',
+    tabOverview:'Overview', tabDetails:'Details', tabDevice:'Your Device', tabTrends:'Trends', tabHistory:'History',
+    graphTitle:'Live speed curve', graphEmpty:'Start the test to see the graph', warmup:'Warm-up',
+    scoreTitle:'Connection score', scoreBadge:'/100', scoreOverall:'Overall rating', scoreDescEmpty:'Run a test to see your score',
+    readinessStreaming:'Streaming', readinessGaming:'Gaming', readinessCalls:'Calls', readinessDownload:'Download',
+    calcTitle:'Download time calculator', time1gb:'1GB download time:', customSize:'Custom size:', customTime:'Estimated time:',
+    advMetrics:'Advanced metrics', stab:'Stability', noise:'Noise', bloat:'Bufferbloat', jitterPct:'Speed jitter', qsMos:'MOS',
+    usageQuality:'Usage quality score', gaming:'Competitive gaming', stream:'Video streaming', videoSpeed:'Video playback speed', videoRes:'Suitable video resolution', calls:'Video calls',
+    deviceNoteTitle:'Why do we show this?', deviceNoteBody:'Your browser reveals this to every site you visit. We show it so you can:',
+    deviceNoteItem1:'See what your browser exposes without consent', deviceNoteItem2:'Compare privacy between browsers', deviceNoteItem3:'Choose a more secure browser', deviceNoteItem4:'Reduce your device fingerprint',
+    deviceNotePrivacy:"We don't collect, store, or send this — it's read locally only.",
+    deviceGroupDevice:'Device & Browser', deviceType:'Device type', deviceModel:'Model', deviceOS:'OS', deviceBrowser:'Browser', deviceBrowserVer:'Browser version', deviceLang:'Preferred language', devicePlatform:'Platform',
+    deviceGroupUA:'Advanced UA Hints', uaArch:'Architecture', uaBitness:'Bitness', uaModel:'Exact model', uaPlatformVer:'Platform version',
+    deviceGroupScreen:'Screen & Display', screenRes:'Screen resolution', screenAvail:'Available area', screenViewport:'Viewport', screenDPR:'Pixel ratio', screenDepth:'Color depth', screenOrient:'Orientation', screenTouch:'Touch support',
+    deviceGroupHW:'Hardware (approximate)', hwCPU:'CPU cores', hwRAM:'Device memory', hwStorage:'Storage estimate', hwBattery:'Battery',
+    deviceGroupGPU:'Graphics (WebGL)', gpuSupported:'WebGL supported', gpuVendor:'GPU vendor', gpuRenderer:'GPU renderer',
+    deviceGroupPrivacy:'System & Privacy Signals', privTZ:'Timezone', privLocale:'Locale', privDNT:'Do Not Track', privCookies:'Cookies', privLS:'Local storage', privSS:'Session storage',
+    deviceGroupFP:'Browser Fingerprint', fpLevelLabel:'Exposure level', fpDescEmpty:'—',
+    fpLow:'Low exposure', fpMid:'Moderate exposure', fpHigh:'High exposure',
+    trendsTitle:'Speed trend', trendsUnit:'MB/s', trendToday:'Today', trend7:'7 days', trend30:'30 days', trendAll:'All', trendNoData:'Not enough data', trendAvg:'Average', trendBest:'Best', trendCount:'Tests',
+    historyTitle:'Recent tests', clearAll:'Clear all', noHistory:'No history yet', noTag:'Untagged test',
+    share:'Share', image:'Image', copy:'Copy', export:'JSON',
+    copyright:'© 2026 All rights reserved to Techovia Developer',
+    durationLabel:'Download test duration', dur10:'10s', dur15:'15s', dur30:'30s', dur60:'60s',
+    devTools:'Developer tools', openDev:'Open developer log', apiLabel:'Mini API', viewApi:'View API docs', legalLabel:'Legal', aboutLabel:'About',
+    aboutDesc:'A professional tool for measuring real internet speed with high precision, running entirely in the browser without collecting any data.',
+    devTitle:'Developer Console', apiTitle:'Techovia Mini API',
+    stylesTitle:'Layout styles', styleStandard:'Standard', styleNeon:'Neon Wave', styleEnterprise:'Enterprise',
+    styleDescStandard:'Centered gauge with side panels (default)', styleDescNeon:'Glowing wave layout', styleDescEnterprise:'Dashboard with connection card',
+    navHome:'Home', navSpeed:'Speed Test', navScore:'Connection Score', navDevice:'Your Device', navHistory:'History',
+    gradeExcellent:'Excellent connection — great for everything', gradeGood:'Good connection — smooth for most tasks', gradeFair:'Fair connection — fine for browsing and HD video', gradePoor:'Weak connection — expect interruptions',
+    copied:'Copied to clipboard', saved:'Saved', noResults:'Run a test first to export results',
+    stopped:'Test stopped', testDone:'Test complete', untagged:'Untagged test',
+    lowExposure:'Low exposure', midExposure:'Moderate exposure', highExposure:'High exposure'
+  },
+  ar: {
+    consentTitle:'قبل البدء', consentText:'يرجى قراءة ومراجعة الشروط والسياسات التالية قبل استخدام الأداة.',
+    privacyTitle:'سياسة الخصوصية', termsTitle:'شروط الاستخدام',
+    consentCheckLabel:'قرأت جميع الشروط والسياسات المتعلقة بأداة Techovia Speed Test وأوافق عليها',
+    consentCancel:'إلغاء', consentAgree:'موافقة',
+    consentClosed:'تم إغلاق الأداة. لا يمكن استخدامها دون الموافقة على الشروط.', consentRetry:'إعادة المحاولة',
+    brandTag:'اختبار السرعة', language:'اللغة', appearance:'المظهر', settings:'الإعدادات', stopTest:'إيقاف الاختبار',
+    ready:'جاهز للاختبار', statusRunning:'جاري الاختبار…', statusConnecting:'قياس زمن الاستجابة…', statusDownload:'قياس سرعة التنزيل…', statusUpload:'قياس سرعة الرفع…', statusDone:'اكتمل الاختبار', statusStopped:'تم إيقاف الاختبار',
+    qsPing:'البينج', qsUpload:'الرفع', qsJitter:'التذبذب',
+    tagPlaceholder:'أضف وسمًا (مثل: واي فاي المنزل)', btnStart:'ابدأ الاختبار', stopTestLabel:'إيقاف الاختبار',
+    identityTitle:'بطاقة الاتصال', netISP:'مزود الخدمة', netLocation:'الموقع', netIP:'عنوان IP', netIPType:'نوع IP', netConnType:'الاتصال', netEffectType:'النوع الفعلي', netServer:'السيرفر', idSpeed:'السرعة', idGrade:'التقييم',
+    tabOverview:'نظرة عامة', tabDetails:'التفاصيل', tabDevice:'جهازك', tabTrends:'الاتجاهات', tabHistory:'السجل',
+    graphTitle:'منحنى السرعة الحي', graphEmpty:'ابدأ الاختبار لعرض المنحنى', warmup:'تهيئة',
+    scoreTitle:'تقييم الاتصال', scoreBadge:'/100', scoreOverall:'التقييم العام', scoreDescEmpty:'أجرِ اختبارًا لعرض التقييم',
+    readinessStreaming:'البث', readinessGaming:'الألعاب', readinessCalls:'المكالمات', readinessDownload:'التنزيل',
+    calcTitle:'حاسبة وقت التنزيل', time1gb:'وقت تنزيل 1GB:', customSize:'حجم مخصص:', customTime:'الوقت المتوقع:',
+    advMetrics:'مقاييس متقدمة', stab:'الاستقرار', noise:'الضجيج', bloat:'Bufferbloat', jitterPct:'تذبذب السرعة', qsMos:'MOS',
+    usageQuality:'تقييم جودة الاستخدام', gaming:'الألعاب التنافسية', stream:'بث الفيديو', videoSpeed:'سرعة تشغيل الفيديو', videoRes:'دقة الفيديو المناسبة', calls:'مكالمات الفيديو',
+    deviceNoteTitle:'لماذا نعرض هذا؟', deviceNoteBody:'يكشف متصفحك هذه المعلومات لكل موقع تزوره. نعرضها لكي:',
+    deviceNoteItem1:'ترى ما يكشفه متصفحك دون موافقتك', deviceNoteItem2:'تقارن الخصوصية بين المتصفحات', deviceNoteItem3:'تختار متصفحًا أكثر أمانًا', deviceNoteItem4:'تقلل بصمة جهازك',
+    deviceNotePrivacy:'لا نجمع أو نخزن أو نرسل هذه البيانات — تُقرأ محليًا فقط.',
+    deviceGroupDevice:'الجهاز والمتصفح', deviceType:'نوع الجهاز', deviceModel:'الطراز', deviceOS:'نظام التشغيل', deviceBrowser:'المتصفح', deviceBrowserVer:'إصدار المتصفح', deviceLang:'اللغة المفضلة', devicePlatform:'المنصة',
+    deviceGroupUA:'إشارات UA المتقدمة', uaArch:'المعمارية', uaBitness:'عدد البتات', uaModel:'الطراز الدقيق', uaPlatformVer:'إصدار المنصة',
+    deviceGroupScreen:'الشاشة والعرض', screenRes:'دقة الشاشة', screenAvail:'المساحة المتاحة', screenViewport:'مساحة العرض', screenDPR:'نسبة البكسل', screenDepth:'عمق الألوان', screenOrient:'الاتجاه', screenTouch:'دعم اللمس',
+    deviceGroupHW:'العتاد (تقريبي)', hwCPU:'أنوية المعالج', hwRAM:'ذاكرة الجهاز', hwStorage:'تقدير التخزين', hwBattery:'البطارية',
+    deviceGroupGPU:'الرسومات (WebGL)', gpuSupported:'دعم WebGL', gpuVendor:'مصنع GPU', gpuRenderer:'عارض GPU',
+    deviceGroupPrivacy:'إشارات النظام والخصوصية', privTZ:'المنطقة الزمنية', privLocale:'اللغة المحلية', privDNT:'عدم التتبع', privCookies:'الكوكيز', privLS:'التخزين المحلي', privSS:'تخزين الجلسة',
+    deviceGroupFP:'بصمة المتصفح', fpLevelLabel:'مستوى التعرض', fpDescEmpty:'—',
+    fpLow:'تعرض منخفض', fpMid:'تعرض متوسط', fpHigh:'تعرض مرتفع',
+    trendsTitle:'اتجاه السرعة', trendsUnit:'MB/s', trendToday:'اليوم', trend7:'7 أيام', trend30:'30 يومًا', trendAll:'الكل', trendNoData:'لا توجد بيانات كافية', trendAvg:'المتوسط', trendBest:'الأفضل', trendCount:'الاختبارات',
+    historyTitle:'الاختبارات الأخيرة', clearAll:'مسح الكل', noHistory:'لا يوجد سجل بعد', noTag:'اختبار بدون وسم',
+    share:'مشاركة', image:'صورة', copy:'نسخ', export:'JSON',
+    copyright:'© 2026 جميع الحقوق محفوظة لمطور Techovia',
+    durationLabel:'مدة اختبار التنزيل', dur10:'10 ث', dur15:'15 ث', dur30:'30 ث', dur60:'60 ث',
+    devTools:'أدوات المطور', openDev:'فتح سجل المطور', apiLabel:'API مصغر', viewApi:'عرض توثيق API', legalLabel:'قانوني', aboutLabel:'حول',
+    aboutDesc:'أداة احترافية لقياس سرعة الإنترنت الحقيقية بدقة عالية، تعمل بالكامل داخل المتصفح دون جمع أي بيانات.',
+    devTitle:'وحدة تحكم المطور', apiTitle:'Techovia Mini API',
+    stylesTitle:'أنماط التخطيط', styleStandard:'القياسي', styleNeon:'نيون الموجي', styleEnterprise:'المؤسسي',
+    styleDescStandard:'عداد مركزي مع ألواح جانبية (الافتراضي)', styleDescNeon:'تخطيط موجي متوهج', styleDescEnterprise:'لوحة تحكم مع بطاقة اتصال',
+    navHome:'الرئيسية', navSpeed:'اختبار السرعة', navScore:'تقييم الاتصال', navDevice:'جهازك', navHistory:'السجل',
+    gradeExcellent:'اتصال ممتاز — مناسب لكل الاستخدامات', gradeGood:'اتصال جيد — سلس لمعظم المهام', gradeFair:'اتصال مقبول — مناسب للتصفح وفيديو HD', gradePoor:'اتصال ضعيف — توقع انقطاعات',
+    copied:'تم النسخ إلى الحافظة', saved:'تم الحفظ', noResults:'أجرِ اختبارًا أولًا لتصدير النتائج',
+    stopped:'تم إيقاف الاختبار', testDone:'اكتمل الاختبار', untagged:'اختبار بدون وسم',
+    lowExposure:'تعرض منخفض', midExposure:'تعرض متوسط', highExposure:'تعرض مرتفع'
+  }
+};
+
+const LANGS = [
+  {code:'ar', name:'العربية'},
+  {code:'en', name:'English'},
+  {code:'fr', name:'Français'},
+  {code:'de', name:'Deutsch'},
+  {code:'es', name:'Español'},
+  {code:'tr', name:'Türkçe'},
+  {code:'nl', name:'Nederlands'}
+];
+
+/* ================= Themes & Styles ================= */
+const THEMES = [
+  {id:'neon-dark', name:{en:'Neon Dark', ar:'نيون داكن'}, colors:['#04070f','#0f2039','#2563eb','#38bdf8']},
+  {id:'light', name:{en:'Light', ar:'فاتح'}, colors:['#e8edf5','#ffffff','#1d4ed8','#0284c7']},
+  {id:'emerald', name:{en:'Emerald', ar:'زمردي'}, colors:['#02120d','#083525','#059669','#2dd4bf']},
+  {id:'charcoal', name:{en:'Charcoal', ar:'فحمي'}, colors:['#0d0f13','#232936','#3b82f6','#60a5fa']},
+  {id:'pastel', name:{en:'Pastel', ar:'باستيل'}, colors:['#f3f0ff','#f6f2ff','#7c3aed','#a855f7']}
+];
+
+const STYLES = [
+  {id:'standard', name:{en:'Standard', ar:'القياسي'}, desc:{en:'Centered gauge with side panels (default)', ar:'عداد مركزي مع ألواح جانبية (الافتراضي)'}},
+  {id:'neon', name:{en:'Neon Wave', ar:'نيون الموجي'}, desc:{en:'Glowing wave layout', ar:'تخطيط موجي متوهج'}},
+  {id:'enterprise', name:{en:'Enterprise', ar:'المؤسسي'}, desc:{en:'Dashboard with connection card', ar:'لوحة تحكم مع بطاقة اتصال'}}
+];
+
+/* ================= State ================= */
+const state = {
+  theme: localStorage.getItem('techovia_theme') || 'neon-dark',
+  style: localStorage.getItem('techovia_style') || 'standard',
+  lang: localStorage.getItem('techovia_lang') || 'ar',
+  unit: localStorage.getItem('techovia_unit') || 'MB/s',
+  duration: +(localStorage.getItem('techovia_duration') || 30),
+  consent: localStorage.getItem('techovia_consent') === '1',
+  running: false,
+  results: null,
+  currentSpeed: 0,
+  history: safeParse(localStorage.getItem('techovia_history'), []),
+  trendDays: 1,
+  netInfo: {isp:'Proton AG', city:'Bern', country:'Switzerland', ip:'83.88.156.100'},
+  statusKey: 'ready'
+};
+if(!Array.isArray(state.history)) state.history = [];
+if(!THEMES.some(t=>t.id===state.theme)) state.theme='neon-dark';
+if(!STYLES.some(s=>s.id===state.style)) state.style='standard';
+
+/* ================= DOM refs ================= */
+const html = document.documentElement;
+const body = document.body;
+const statusText = $('#statusText');
+const liveDot = $('#liveDot');
+const unitSelect = $('#unitSelect');
+const speedEl = $('#speed');
+const statusUnit = $('#statusUnit');
+const pingEl = $('#ping');
+const upEl = $('#up');
+const jitterEl = $('#jitter');
+const btnStart = $('#btnStart');
+const btnStop = $('#btnStop');
+const powerBtn = $('#powerBtn');
+const gaugeProgress = $('#gaugeProgress');
+const graphCanvas = $('#graph');
+const graphEmpty = $('#graphEmpty');
+const warmupIndicator = $('#warmupIndicator');
+const graphLabel = $('#graphLabel');
+const trendCanvas = $('#trendChart');
+const trendEmpty = $('#trendEmpty');
+const trendUnitBadge = $('#trendUnitBadge');
+const historyList = $('#historyList');
+const fab = $('#fab');
+const fabIcon = $('#fabIcon');
+const toastEl = $('#toast');
+const themeGrid = $('#themeGrid');
+const styleGrid = $('#styleGrid');
+const langMenu = $('#langMenu');
+const devPanel = $('#devPanel');
+
+const GAUGE_C = 2 * Math.PI * 84;
+const SCORE_C = 2 * Math.PI * 40;
+let statusKey = 'ready';
+let graphPoints = [];
+let runToken = 0;
+let rafId = null;
+let currentSpeed = 0;
+const boltSVG = '<svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
+const stopSVG = '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
+
+/* ================= i18n ================= */
+function t(key){
+  return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+}
+function applyLang(){
+  html.lang = state.lang;
+  html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach(el=>{
+    const v = t(el.dataset.i18n);
+    if(v) el.textContent = v;
+  });
+  $$('[data-i18n-placeholder]').forEach(el=>{
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+  $$('[data-i18n-aria]').forEach(el=>{
+    el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  });
+  if(statusKey) setStatus(statusKey);
+  renderThemeGrid();
+  renderStyleGrid();
+  renderLangMenu();
+  renderHistory();
+  drawTrend();
+  updateCalculator();
+  updateScoreDesc();
+  updateFpLabels();
+}
+
+function renderLangMenu(){
+  langMenu.innerHTML = LANGS.map(l=>`
+    <button data-lang="${l.code}" class="${state.lang===l.code?'active':''}">
+      <span>${l.name}</span>${state.lang===l.code?'<span>✓</span>':''}
+    </button>`).join('');
+}
+
+/* ================= Theme & Style ================= */
+function applyTheme(){
+  html.dataset.theme = state.theme;
+  localStorage.setItem('techovia_theme', state.theme);
+  renderThemeGrid();
+  drawGraph();
+  drawTrend();
+}
+function renderThemeGrid(){
+  if(!themeGrid) return;
+  themeGrid.innerHTML = THEMES.map(th=>`
+    <button class="theme-card ${state.theme===th.id?'active':''}" data-theme-id="${th.id}">
+      <div class="theme-swatch">${th.colors.map(c=>`<span style="background:${c}"></span>`).join('')}</div>
+      <div class="theme-name">${th.name[state.lang] || th.name.en}</div>
+    </button>`).join('');
+}
+function applyStyle(){
+  html.dataset.style = state.style;
+  localStorage.setItem('techovia_style', state.style);
+  renderStyleGrid();
+  requestAnimationFrame(()=>{ drawGraph(); drawTrend(); });
+}
+function renderStyleGrid(){
+  if(!styleGrid) return;
+  styleGrid.innerHTML = STYLES.map(s=>`
+    <button class="style-card ${state.style===s.id?'active':''}" data-style-id="${s.id}">
+      <div class="style-preview sp-${s.id}">
+        <span class="sp-gauge"></span><span class="sp-line l1"></span><span class="sp-line l2"></span><span class="sp-bar"></span>
+      </div>
+      <div class="style-info">
+        <span class="style-name">${s.name[state.lang] || s.name.en}</span>
+        <span class="style-desc">${s.desc[state.lang] || s.desc.en}</span>
+      </div>
+    </button>`).join('');
+}
+
+/* ================= Units ================= */
+function toDisplay(vMBs){ return state.unit === 'Mbps' ? vMBs * 8 : vMBs; }
+function fmtDisplay(vMBs){ return toDisplay(vMBs).toFixed(2); }
+function applyUnit(){
+  state.unit = unitSelect.value;
+  localStorage.setItem('techovia_unit', state.unit);
+  statusUnit.textContent = state.unit;
+  graphLabel.textContent = state.unit;
+  trendUnitBadge.textContent = state.unit;
+  const v = state.results ? state.results.download : (state.running ? currentSpeed : 0);
+  if(state.results || state.running){
+    speedEl.textContent = toDisplay(v).toFixed(2);
+    updateGauge(v);
+  } else {
+    speedEl.textContent = '0.00';
+    updateGauge(0);
+  }
+  const idCardSpeed = $('#idCardSpeed');
+  if(idCardSpeed){
+    idCardSpeed.textContent = state.results ? `${fmtDisplay(state.results.download)} ${state.unit}` : `-- ${state.unit}`;
+  }
+  drawGraph();
+  drawTrend();
+  renderHistory();
+  updateCalculator();
+}
+
+function updateGauge(vMBs){
+  const pct = clamp((vMBs / 150) * 100, 0, 100);
+  if(gaugeProgress) gaugeProgress.style.strokeDashoffset = String(GAUGE_C * (1 - pct/100));
+}
+
+function setSpeedDisplay(vMBs){
+  currentSpeed = vMBs;
+  state.currentSpeed = vMBs;
+  speedEl.textContent = toDisplay(vMBs).toFixed(2);
+  statusUnit.textContent = state.unit;
+  updateGauge(vMBs);
+  const idCardSpeed = $('#idCardSpeed');
+  if(idCardSpeed) idCardSpeed.textContent = `${toDisplay(vMBs).toFixed(2)} ${state.unit}`;
+  updateCalculatorLive(vMBs);
+}
+
+/* ================= Status & Running ================= */
+function setStatus(key){
+  statusKey = key;
+  statusText.textContent = t(key);
+  if(key === 'statusDone'){ liveDot.className = 'live-dot active'; }
+  else if(['statusConnecting','statusDownload','statusUpload','statusRunning'].includes(key)){ liveDot.className = 'live-dot running'; }
+  else { liveDot.className = 'live-dot'; }
+}
+function setRunning(on){
+  state.running = on;
+  body.dataset.running = on ? 'true' : 'false';
+  powerBtn.disabled = !on;
+  fab.classList.toggle('running', on);
+  fabIcon.innerHTML = on ? stopSVG : boltSVG;
+}
+
+/* ================= Toast & Log ================= */
+let toastTimer = null;
+function toast(msg, type){
+  if(!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ toastEl.className = 'toast'; }, 2600);
+}
+function devLog(msg){
+  if(!devPanel) return;
+  const time = new Date().toLocaleTimeString();
+  devPanel.textContent += `\n[${time}] ${msg}`;
+  devPanel.scrollTop = devPanel.scrollHeight;
+}
+
+/* ================= Canvas Helpers ================= */
+function resizeCanvas(canvas){
+  const r = canvas.getBoundingClientRect();
+  if(r.width < 10 || r.height < 10) return null;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.max(1, Math.floor(r.width * dpr));
+  canvas.height = Math.max(1, Math.floor(r.height * dpr));
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return {w:r.width, h:r.height, ctx};
+}
+function cssVar(name, fallback){
+  const v = getComputedStyle(html).getPropertyValue(name).trim();
+  return v || fallback;
+}
+function colorWithAlpha(color, alpha){
+  if(color.startsWith('#')){
+    let hex = color.slice(1);
+    if(hex.length===3) hex = hex.split('').map(c=>c+c).join('');
+    const num = parseInt(hex,16);
+    const r = (num>>16)&255, g = (num>>8)&255, b = num&255;
+    return `rgba(${r},${g},${b},${alpha})`;
+  }
+  if(color.startsWith('rgb')){
+    return color.replace('rgb(','rgba(').replace(')',`,${alpha})`);
+  }
+  return color;
+}
+function drawGrid(ctx, w, h, pad){
+  const line = cssVar('--border','rgba(255,255,255,.08)');
+  ctx.strokeStyle = line;
+  ctx.lineWidth = 1;
+  for(let i=0;i<=4;i++){
+    const y = pad.t + (h - pad.t - pad.b) * (i/4);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+  }
+}
+
+/* ================= Graph ================= */
+function drawGraph(){
+  if(!graphCanvas) return;
+  const dims = resizeCanvas(graphCanvas);
+  if(!dims) return;
+  const {w,h,ctx} = dims;
+  ctx.clearRect(0,0,w,h);
+  const pad = {l:34,r:12,t:14,b:24};
+  drawGrid(ctx,w,h,pad);
+  const primary = cssVar('--primary','#2563eb');
+  const cyan = cssVar('--cyan','#38bdf8');
+  const text3 = cssVar('--text-3','#6b7280');
+
+  if(!graphPoints.length){
+    graphEmpty.classList.remove('hidden');
+    return;
+  }
+  graphEmpty.classList.add('hidden');
+  const maxV = Math.max(1, ...graphPoints.map(p=>toDisplay(p.v))) * 1.2;
+  const duration = Math.max(1, state.duration);
+  const x = t => pad.l + (w - pad.l - pad.r) * clamp(t/duration,0,1);
+  const y = v => h - pad.b - (h - pad.t - pad.b) * clamp(v/maxV,0,1);
+
+  // area
+  const grad = ctx.createLinearGradient(0,pad.t,0,h-pad.b);
+  grad.addColorStop(0, colorWithAlpha(primary,.35));
+  grad.addColorStop(1, colorWithAlpha(primary,0));
+  ctx.beginPath();
+  ctx.moveTo(x(graphPoints[0].t), h - pad.b);
+  graphPoints.forEach((p,i)=>{
+    const px = x(p.t), py = y(toDisplay(p.v));
+    if(i===0) ctx.lineTo(px,py);
+    else {
+      const prev = graphPoints[i-1];
+      const cx = (x(prev.t)+px)/2;
+      ctx.quadraticCurveTo(cx, y(toDisplay(prev.v)), px, py);
+    }
+  });
+  ctx.lineTo(x(graphPoints[graphPoints.length-1].t), h - pad.b);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // line
+  const lineGrad = ctx.createLinearGradient(pad.l,0,w-pad.r,0);
+  lineGrad.addColorStop(0, primary);
+  lineGrad.addColorStop(1, cyan);
+  ctx.beginPath();
+  graphPoints.forEach((p,i)=>{
+    const px = x(p.t), py = y(toDisplay(p.v));
+    if(i===0) ctx.moveTo(px,py);
+    else {
+      const prev = graphPoints[i-1];
+      const cx = (x(prev.t)+px)/2;
+      ctx.quadraticCurveTo(cx, y(toDisplay(prev.v)), px, py);
+    }
+  });
+  ctx.strokeStyle = lineGrad;
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // axis labels
+  ctx.fillStyle = text3;
+  ctx.font = '10px sans-serif';
+  ctx.textAlign = 'center';
+  for(let i=0;i<=3;i++){
+    const tv = duration * i/3;
+    ctx.fillText(tv.toFixed(0)+'s', x(tv), h - 7);
+  }
+  ctx.textAlign = 'right';
+  const labels = 3;
+  for(let i=0;i<=labels;i++){
+    const val = maxV * (i/labels);
+    ctx.fillText(val.toFixed(0), pad.l - 6, y(val) + 3);
+  }
+}
+
+/* ================= Test Simulation ================= */
+function resetTestUI(){
+  graphPoints = [];
+  currentSpeed = 0;
+  state.currentSpeed = 0;
+  graphEmpty.classList.remove('hidden');
+  warmupIndicator.classList.remove('active');
+  speedEl.textContent = '0.00';
+  pingEl.textContent = '-';
+  upEl.textContent = '-';
+  jitterEl.textContent = '-';
+  updateGauge(0);
+  drawGraph();
+}
+
+async function startTest(){
+  if(state.running) return;
+  if(!state.consent){
+    $('#consentModal').classList.add('active');
+    return;
+  }
+  const token = ++runToken;
+  setRunning(true);
+  setStatus('statusConnecting');
+  resetTestUI();
+  devLog('Test started');
+  const duration = clamp(state.duration, 10, 60);
+
+  try {
+    // PING phase
+    let pingSum = 0, jitterSum = 0, samples = 0;
+    for(let i=0;i<10;i++){
+      if(token !== runToken) return;
+      const p = 8 + Math.random() * 22 + (Math.random() < .15 ? 12 : 0);
+      const j = 1 + Math.random() * 6;
+      pingSum += p; jitterSum += j; samples++;
+      pingEl.textContent = Math.round(p) + ' ms';
+      jitterEl.textContent = j.toFixed(1) + ' ms';
+      await sleep(120);
+    }
+    if(token !== runToken) return;
+    const pingVal = pingSum / samples;
+    const jitterVal = jitterSum / samples;
+    pingEl.textContent = Math.round(pingVal) + ' ms';
+    jitterEl.textContent = jitterVal.toFixed(1) + ' ms';
+
+    // DOWNLOAD phase
+    setStatus('statusDownload');
+    const target = 18 + Math.random() * 95; // MB/s
+    const startT = performance.now();
+    await new Promise(resolve=>{
+      function frame(now){
+        if(token !== runToken){ resolve(); return; }
+        const elapsed = Math.min(duration, (now - startT)/1000);
+        const ramp = Math.min(1, elapsed/2.2);
+        const wobble = 1 + Math.sin(elapsed*2.3)*0.06 + Math.sin(elapsed*5.1)*0.025 + (Math.random()-0.5)*0.025;
+        const cur = Math.max(0.1, target * ramp * wobble);
+        setSpeedDisplay(cur);
+        if(elapsed > 0){
+          graphPoints.push({t:elapsed, v:cur});
+          if(graphPoints.length > 1500) graphPoints.shift();
+          drawGraph();
+        }
+        if(elapsed < 2.2) warmupIndicator.classList.add('active');
+        else warmupIndicator.classList.remove('active');
+        if(elapsed >= duration){ resolve(); return; }
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+    });
+    if(token !== runToken) return;
+    warmupIndicator.classList.remove('active');
+    const vals = graphPoints.map(p=>p.v);
+    const tail = vals.slice(Math.floor(vals.length * 0.55));
+    const download = tail.length ? tail.reduce((a,b)=>a+b,0)/tail.length : target;
+
+    // UPLOAD phase
+    setStatus('statusUpload');
+    const upTarget = Math.max(2, download * (0.25 + Math.random()*0.35));
+    const upStart = performance.now();
+    await new Promise(resolve=>{
+      function frame(now){
+        if(token !== runToken){ resolve(); return; }
+        const elapsed = Math.min(2.4, (now - upStart)/1000);
+        const ramp = Math.min(1, elapsed/0.8);
+        const wobble = 1 + Math.sin(elapsed*3.2)*0.06 + (Math.random()-0.5)*0.03;
+        const cur = Math.max(0.1, upTarget * ramp * wobble);
+        setSpeedDisplay(cur);
+        if(elapsed >= 2.4){ resolve(); return; }
+        rafId = requestAnimationFrame(frame);
+      }
+      rafId = requestAnimationFrame(frame);
+    });
+    if(token !== runToken) return;
+
+    finishTest(token, {pingVal, jitterVal, download, upload:upTarget});
+  } catch(err){
+    devLog('Error: ' + err.message);
+    stopTest();
+  }
+}
+
+function stopTest(){
+  if(!state.running) return;
+  runToken++;
+  cancelAnimationFrame(rafId);
+  warmupIndicator.classList.remove('active');
+  setRunning(false);
+  setStatus('statusStopped');
+  toast(t('statusStopped'), 'error');
+  devLog('Test stopped by user');
+}
+
+function finishTest(token, {pingVal, jitterVal, download, upload}){
+  if(token !== runToken) return;
+  setRunning(false);
+  const downMbps = download * 8;
+  const upMbps = upload * 8;
+
+  const speedScore = 50 * Math.min(1, downMbps / 200);
+  const upScore = 20 * Math.min(1, upMbps / 50);
+  const pingScore = 20 * Math.max(0, 1 - pingVal / 60);
+  const jitterScore = 10 * Math.max(0, 1 - jitterVal / 15);
+  const score = Math.round(clamp(speedScore + upScore + pingScore + jitterScore, 0, 100));
+
+  let grade = 'E';
+  if(score >= 90) grade = 'A+';
+  else if(score >= 80) grade = 'A';
+  else if(score >= 70) grade = 'B';
+  else if(score >= 55) grade = 'C';
+  else if(score >= 40) grade = 'D';
+
+  const rdStreaming = Math.round(clamp(downMbps / 25 * 100, 0, 100));
+  const rdGaming = Math.round(clamp(100 - pingVal*2 - jitterVal*3, 0, 100));
+  const rdCalls = Math.round(clamp(100 - pingVal*2 - jitterVal*2, 0, 100));
+  const rdDownload = Math.round(clamp(downMbps / 50 * 100, 0, 100));
+
+  const stability = clamp(100 - (jitterVal*4 + Math.random()*3), 78, 100);
+  const noise = Math.random()*4 + .5;
+  const jitterPct = clamp((jitterVal / Math.max(1, pingVal)) * 100, 0, 999);
+  const mos = clamp(4.5 - pingVal/40 - jitterVal/25, 1, 5);
+  const bloat = jitterVal < 3 ? 'A' : jitterVal < 5 ? 'B' : 'C';
+
+  const res = {
+    ping: Math.round(pingVal),
+    jitter: +jitterVal.toFixed(1),
+    download: +download.toFixed(2),
+    upload: +upload.toFixed(2),
+    score, grade,
+    readiness: {streaming:rdStreaming, gaming:rdGaming, calls:rdCalls, download:rdDownload},
+    stability: +stability.toFixed(1),
+    noise: +noise.toFixed(1),
+    bufferbloat: bloat + ' (' + Math.round(jitterVal*8) + 'ms)',
+    jitterPct: jitterPct.toFixed(1),
+    mos: mos.toFixed(1),
+    timestamp: Date.now()
+  };
+  state.results = res;
+  state.currentSpeed = res.download;
+
+  // UI results
+  speedEl.textContent = toDisplay(res.download).toFixed(2);
+  statusUnit.textContent = state.unit;
+  updateGauge(res.download);
+  upEl.textContent = `${toDisplay(res.upload).toFixed(2)} ${state.unit}`;
+  pingEl.textContent = `${res.ping} ms`;
+  jitterEl.textContent = `${res.jitter} ms`;
+
+  const idCardSpeed = $('#idCardSpeed');
+  if(idCardSpeed) idCardSpeed.textContent = `${fmtDisplay(res.download)} ${state.unit}`;
+  const idCardGrade = $('#idCardGrade');
+  if(idCardGrade) idCardGrade.textContent = grade;
+  const idCardBadge = $('#idCardBadge');
+  if(idCardBadge) idCardBadge.textContent = grade;
+
+  // Score UI
+  const scoreNumber = $('#scoreNumber');
+  const scoreGrade = $('#scoreGrade');
+  const scoreProgress = $('#scoreProgress');
+  if(scoreNumber) scoreNumber.textContent = score;
+  if(scoreGrade) scoreGrade.textContent = grade;
+  if(scoreProgress) scoreProgress.style.strokeDashoffset = String(SCORE_C * (1 - score/100));
+  updateScoreDesc();
+
+  // Readiness
+  const setRd = (id, val)=>{
+    const pctEl = $('#'+id+'Pct'); const fillEl = $('#'+id+'Fill');
+    if(pctEl) pctEl.textContent = val + '%';
+    if(fillEl){
+      fillEl.style.width = val + '%';
+      fillEl.dataset.level = val >= 75 ? 'good' : val >= 45 ? 'avg' : 'bad';
+    }
+  };
+  setRd('rdStreaming', rdStreaming);
+  setRd('rdGaming', rdGaming);
+  setRd('rdCalls', rdCalls);
+  setRd('rdDownload', rdDownload);
+
+  // Details
+  const setTxt = (id, val)=>{ const el = document.getElementById(id); if(el) el.textContent = val; };
+  setTxt('stability', res.stability + '%');
+  setTxt('noise', res.noise + '%');
+  setTxt('bufferbloat', res.bufferbloat);
+  setTxt('jitterPct', res.jitterPct + '%');
+  setTxt('mos', res.mos);
+  setTxt('scoreGaming', rdGaming >= 85 ? 'Excellent' : rdGaming >= 60 ? 'Good' : rdGaming >= 35 ? 'Fair' : 'Poor');
+  setTxt('scoreStream', downMbps >= 100 ? '4K HDR' : downMbps >= 50 ? '4K' : downMbps >= 25 ? '1080p' : downMbps >= 10 ? '720p' : 'SD');
+  setTxt('videoSpeed', (Math.min(10, downMbps/10) || 1).toFixed(1) + 'x');
+  setTxt('videoResolution', downMbps >= 50 ? '2160p (4K)' : downMbps >= 25 ? '1440p' : downMbps >= 10 ? '1080p' : downMbps >= 5 ? '720p' : '480p');
+  setTxt('scoreCalls', res.ping < 30 ? 'HD · Excellent' : res.ping < 60 ? 'HD · Good' : 'SD · Fair');
+
+  updateCalculator();
+  setStatus('statusDone');
+  toast(t('testDone'), 'success');
+  devLog(`Done: ${res.download.toFixed(2)} MB/s, score ${score} (${grade})`);
+
+  // History
+  const tag = ($('#tagInput')?.value || '').trim();
+  const item = {
+    id: 'h' + Date.now() + Math.random().toString(36).slice(2,7),
+    tag,
+    speed: res.download,
+    upload: res.upload,
+    ping: res.ping,
+    grade,
+    score,
+    ts: res.timestamp
+  };
+  state.history.unshift(item);
+  if(state.history.length > 60) state.history.length = 60;
+  localStorage.setItem('techovia_history', JSON.stringify(state.history));
+  renderHistory();
+  drawTrend();
+}
+
+/* ================= Calculator ================= */
+function formatDuration(sec){
+  if(!isFinite(sec) || sec <= 0) return '--:--';
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = Math.floor(sec%60);
+  return h > 0 ? `${h}:${pad2(m)}:${pad2(s)}` : `${pad2(m)}:${pad2(s)}`;
+}
+function updateCalculator(){
+  const sp = state.results ? state.results.download : 0;
+  const time1gb = $('#time1gb');
+  if(time1gb) time1gb.textContent = sp > 0 ? formatDuration(1024/sp) : '--:--';
+  updateCalculatorCustom(sp);
+}
+function updateCalculatorLive(spMBs){
+  const sp = spMBs > 0 ? spMBs : 0;
+  updateCalculatorCustom(sp);
+}
+function updateCalculatorCustom(sp){
+  const sizeInput = $('#sizeInput');
+  const sizeUnit = $('#sizeUnit');
+  const customTime = $('#customTime');
+  if(!sizeInput || !sizeUnit || !customTime) return;
+  const size = parseFloat(sizeInput.value) || 0;
+  const mult = parseFloat(sizeUnit.value) || 1;
+  const mb = size * mult;
+  customTime.textContent = (sp > 0 && mb > 0) ? formatDuration(mb/sp) : '--:--';
+}
+
+/* ================= Score description ================= */
+function updateScoreDesc(){
+  const scoreGrade = $('#scoreGrade');
+  if(!scoreGrade) return;
+  if(!state.results){
+    scoreGrade.textContent = '--';
+    return;
+  }
+  const g = state.results.grade;
+  scoreGrade.textContent = g;
+}
+
+/* ================= History ================= */
+function gradeClass(g){
+  if(g === 'A+' || g === 'A') return 'good';
+  if(g === 'B' || g === 'C') return 'avg';
+  return 'bad';
+}
+function formatDate(ts){
+  try{
+    return new Date(ts).toLocaleString(state.lang === 'ar' ? 'ar-EG' : state.lang, {dateStyle:'short', timeStyle:'short'});
+  }catch(e){ return new Date(ts).toLocaleString(); }
+}
+function renderHistory(){
+  if(!historyList) return;
+  if(!state.history.length){
+    historyList.innerHTML = `<div class="history-empty">${escapeHtml(t('noHistory'))}</div>`;
+    return;
+  }
+  historyList.innerHTML = state.history.map(it=>`
+    <div class="history-item" data-id="${it.id}">
+      <div class="history-avatar" data-grade="${gradeClass(it.grade)}">${escapeHtml(it.grade)}</div>
+      <div class="history-main">
+        <div class="history-tag ${it.tag?'':'empty'}">${escapeHtml(it.tag || t('noTag'))}</div>
+        <div class="history-meta">
+          <span>Ping <b>${it.ping} ms</b></span>
+          <span>↑ <b>${fmtDisplay(it.upload || 0)} ${state.unit}</b></span>
+          <span>${it.score}/100</span>
+        </div>
+      </div>
+      <div class="history-right">
+        <div class="history-speed">${fmtDisplay(it.speed)} ${state.unit}</div>
+        <div class="history-time">${formatDate(it.ts)}</div>
+      </div>
+      <button class="history-item-del" data-del="${it.id}" aria-label="Delete">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>`).join('');
+}
+
+/* ================= Trend ================= */
+function drawTrend(){
+  if(!trendCanvas || !trendEmpty) return;
+  const dims = resizeCanvas(trendCanvas);
+  if(!dims) return;
+  const {w,h,ctx} = dims;
+  ctx.clearRect(0,0,w,h);
+  const now = Date.now();
+  let items = state.history.slice().reverse(); // oldest first
+  if(state.trendDays > 0){
+    const cutoff = now - state.trendDays * 86400000;
+    items = items.filter(it=>it.ts >= cutoff);
+  }
+  const avgEl = $('#trendAvgVal');
+  const bestEl = $('#trendBestVal');
+  const countEl = $('#trendCountVal');
+  if(!items.length){
+    trendEmpty.style.display = 'grid';
+    trendEmpty.textContent = t('trendNoData');
+    if(avgEl) avgEl.textContent = '-';
+    if(bestEl) bestEl.textContent = '-';
+    if(countEl) countEl.textContent = '0';
+    return;
+  }
+  trendEmpty.style.display = 'none';
+  const vals = items.map(it=>toDisplay(it.speed));
+  const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+  const best = Math.max(...vals);
+  if(avgEl) avgEl.textContent = `${avg.toFixed(2)} ${state.unit}`;
+  if(bestEl) bestEl.textContent = `${best.toFixed(2)} ${state.unit}`;
+  if(countEl) countEl.textContent = String(items.length);
+
+  const pad = {l:34,r:14,t:14,b:24};
+  drawGrid(ctx,w,h,pad);
+  const primary = cssVar('--primary','#2563eb');
+  const cyan = cssVar('--cyan','#38bdf8');
+  const text3 = cssVar('--text-3','#6b7280');
+  const maxV = Math.max(1, ...vals) * 1.2;
+  const x = i => pad.l + (w - pad.l - pad.r) * (items.length === 1 ? .5 : i/(items.length - 1));
+  const y = v => h - pad.b - (h - pad.t - pad.b) * clamp(v/maxV, 0, 1);
+
+  if(items.length > 1){
+    const grad = ctx.createLinearGradient(0,pad.t,0,h-pad.b);
+    grad.addColorStop(0, colorWithAlpha(primary,.3));
+    grad.addColorStop(1, colorWithAlpha(primary,0));
+    ctx.beginPath();
+    ctx.moveTo(x(0), h - pad.b);
+    vals.forEach((v,i)=>ctx.lineTo(x(i), y(v)));
+    ctx.lineTo(x(vals.length-1), h - pad.b);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    vals.forEach((v,i)=>{
+      if(i===0) ctx.moveTo(x(i), y(v));
+      else ctx.lineTo(x(i), y(v));
+    });
+    ctx.strokeStyle = primary;
+    ctx.lineWidth = 2.2;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+  vals.forEach((v,i)=>{
+    ctx.beginPath();
+    ctx.arc(x(i), y(v), 3.2, 0, Math.PI*2);
+    ctx.fillStyle = cyan;
+    ctx.fill();
+  });
+
+  ctx.fillStyle = text3;
+  ctx.font = '10px sans-serif';
+  ctx.textAlign = 'right';
+  for(let i=0;i<=3;i++){
+    const val = maxV * (i/3);
+    ctx.fillText(val.toFixed(0), pad.l - 6, y(val) + 3);
+  }
+}
+
+/* ================= Device ================= */
+function populateDevice(){
+  const ua = navigator.userAgent;
+  const set = (id, val)=>{ const el = document.getElementById(id); if(el) el.textContent = val; };
+  set('devUA', ua);
+  const isMobile = /Mobi|Android|iPhone|iPad/i.test(ua);
+  set('devType', isMobile ? 'Mobile' : 'Desktop');
+  set('devOS', /Windows NT 10/.test(ua) ? 'Windows 10/11' : /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad|iPod/.test(ua) ? 'iOS' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Unknown');
+  set('devBrowser', /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Unknown');
+  const bv = (ua.match(/(?:Chrome|Firefox|Version|Edg|OPR)\/([\d.]+)/) || [])[1] || '-';
+  set('devBrowserVer', bv);
+  set('devLang', navigator.language || '-');
+  set('devPlatform', navigator.platform || '-');
+  set('devModel', navigator.userAgentData?.platform || (isMobile ? 'Mobile device' : '-'));
+
+  set('scrRes', `${screen.width} × ${screen.height}`);
+  set('scrAvail', `${screen.availWidth} × ${screen.availHeight}`);
+  set('scrViewport', `${window.innerWidth} × ${window.innerHeight}`);
+  set('scrDPR', String(window.devicePixelRatio || 1));
+  set('scrDepth', `${screen.colorDepth}-bit`);
+  set('scrOrient', screen.orientation?.type || (window.innerWidth > window.innerHeight ? 'landscape' : 'portrait'));
+  set('scrTouch', ('ontouchstart' in window) ? 'Yes' : 'No');
+
+  set('hwCPU', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' cores' : '-');
+  set('hwRAM', navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '-');
+
+  if(navigator.storage && navigator.storage.estimate){
+    navigator.storage.estimate().then(est=>{
+      if(est && est.quota) set('hwStorage', (est.quota / 1073741824).toFixed(1) + ' GB quota');
+    }).catch(()=>{});
+  }
+  if(navigator.getBattery){
+    navigator.getBattery().then(b=>{
+      const pct = Math.round(b.level * 100);
+      set('hwBattery', `${pct}%${b.charging ? ' ⚡' : ''}`);
+    }).catch(()=>{});
+  }
+
+  // GPU
+  let gpuVendor = '-', gpuRenderer = '-', gpuSupported = 'No';
+  try{
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if(gl){
+      gpuSupported = 'Yes';
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      if(dbg){
+        gpuVendor = gl.getParameter(dbg.UNMASKED_VENDOR_WEBGL) || '-';
+        gpuRenderer = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '-';
+      } else {
+        gpuVendor = gl.getParameter(gl.VENDOR) || '-';
+        gpuRenderer = gl.getParameter(gl.RENDERER) || '-';
+      }
+    }
+  }catch(e){}
+  set('gpuSupported', gpuSupported);
+  set('gpuVendor', gpuVendor);
+  set('gpuRenderer', gpuRenderer);
+
+  // Privacy
+  set('privTZ', Intl.DateTimeFormat().resolvedOptions().timeZone || '-');
+  set('privLocale', navigator.language || '-');
+  set('privDNT', navigator.doNotTrack || '-');
+  set('privCookies', navigator.cookieEnabled ? 'Enabled' : 'Disabled');
+  let ls = 'Blocked', ss = 'Blocked';
+  try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); ls='Available'; }catch(e){}
+  try{ sessionStorage.setItem('__t','1'); sessionStorage.removeItem('__t'); ss='Available'; }catch(e){}
+  set('privLS', ls); set('privSS', ss);
+
+  // UA Hints
+  if(navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){
+    navigator.userAgentData.getHighEntropyValues(['architecture','bitness','model','platformVersion'])
+      .then(h=>{
+        set('uaArch', h.architecture || '-');
+        set('uaBitness', h.bitness || '-');
+        set('uaModel', h.model || '-');
+        set('uaPlatformVer', h.platformVersion || '-');
+      }).catch(()=>{});
+  }
+
+  // Fingerprint
+  const signals = [];
+  signals.push(Intl.DateTimeFormat().resolvedOptions().timeZone ? 'timezone' : '');
+  signals.push(navigator.language ? 'language' : '');
+  signals.push(navigator.platform ? 'platform' : '');
+  signals.push(`${screen.width}x${screen.height}`);
+  if(navigator.hardwareConcurrency) signals.push('cores');
+  if(navigator.deviceMemory) signals.push('memory');
+  if(gpuRenderer && gpuRenderer !== '-') signals.push('gpu');
+  if('ontouchstart' in window) signals.push('touch');
+  const cleanSignals = signals.filter(Boolean);
+  const fpScore = Math.min(100, cleanSignals.length * 13);
+  const fpFill = $('#fpFill');
+  if(fpFill) fpFill.style.strokeDashoffset = String(176 * (1 - fpScore/100));
+  set('fpNum', String(fpScore));
+  const level = fpScore < 35 ? 'fpLow' : fpScore < 65 ? 'fpMid' : 'fpHigh';
+  set('fpLevel', t(level));
+  set('fpDesc', fpScore < 35 ? t('lowExposure') : fpScore < 65 ? t('midExposure') : t('highExposure'));
+  const fpSignals = $('#fpSignals');
+  if(fpSignals) fpSignals.innerHTML = cleanSignals.map(s=>`<span class="fp-signal">${escapeHtml(s)}</span>`).join('');
+  window.__fpLevelKey = level;
+}
+function updateFpLabels(){
+  if(window.__fpLevelKey){
+    const el = $('#fpLevel');
+    if(el) el.textContent = t(window.__fpLevelKey);
+  }
+}
+
+/* ================= Network Info ================= */
+function renderNetInfo(){
+  const info = state.netInfo;
+  const set = (id, val)=>{ const el = document.getElementById(id); if(el) el.textContent = val; };
+  set('idCardISP', info.isp || '-');
+  set('idCardLocation', [info.city, info.country].filter(Boolean).join(', ') || '-');
+  set('idCardIP', info.ip || '-');
+  set('idCardIPType', (info.ip || '').includes(':') ? 'IPv6' : 'IPv4');
+  const isMob = /Mobi|Android|iPhone/i.test(navigator.userAgent);
+  const eff = (navigator.connection?.effectiveType || '4g').toUpperCase();
+  const conn = navigator.connection?.type === 'wifi' ? 'Wi-Fi' : (isMob ? 'Cellular' : 'Wi-Fi');
+  set('idCardConnType', `${conn} · ${eff}`);
+  set('idCardEffectType', eff);
+}
+async function loadNetInfo(){
+  renderNetInfo();
+  try{
+    const ctrl = new AbortController();
+    const to = setTimeout(()=>ctrl.abort(), 3500);
+    const r = await fetch('https://ipapi.co/json/', {signal:ctrl.signal});
+    clearTimeout(to);
+    if(r.ok){
+      const d = await r.json();
+      if(d.ip){
+        state.netInfo = {
+          isp: d.org || d.asn || 'Unknown ISP',
+          city: d.city || 'Unknown',
+          country: d.country_name || '',
+          ip: d.ip
+        };
+        renderNetInfo();
+      }
+    }
+  }catch(e){}
+}
+
+/* ================= Export / Share ================= */
+function summaryText(){
+  const r = state.results;
+  if(!r) return t('noResults');
+  return `Techovia Speed Test
+Ping: ${r.ping} ms
+Jitter: ${r.jitter} ms
+Download: ${fmtDisplay(r.download)} ${state.unit}
+Upload: ${fmtDisplay(r.upload)} ${state.unit}
+Score: ${r.score}/100 (${r.grade})`;
+}
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    toast(t('copied'), 'success');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast(t('copied'), 'success'); }catch(_){}
+    ta.remove();
+  }
+}
+function shareResults(){
+  if(!state.results){ toast(t('noResults'), 'error'); return; }
+  const text = summaryText();
+  if(navigator.share){
+    navigator.share({title:'Techovia Speed Test', text}).catch(()=>{});
+  } else {
+    copyText(text);
+  }
+}
+function exportJSON(){
+  if(!state.results){ toast(t('noResults'), 'error'); return; }
+  const data = {
+    results: state.results,
+    history: state.history,
+    device: {
+      ua: navigator.userAgent,
+      platform: navigator.platform,
+      language: navigator.language
+    },
+    exportedAt: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'techovia-speed-test.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+  toast(t('saved'), 'success');
+}
+function exportImage(){
+  if(!state.results){ toast(t('noResults'), 'error'); return; }
+  const canvas = document.createElement('canvas');
+  canvas.width = 1000; canvas.height = 620;
+  const ctx = canvas.getContext('2d');
+  const bg = cssVar('--bg','#05080f');
+  const surface = cssVar('--surface-1','#0a1526');
+  const primary = cssVar('--primary','#2563eb');
+  const text = cssVar('--text-1','#fff');
+  const text2 = cssVar('--text-2','#9ca3af');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,1000,620);
+  ctx.fillStyle = surface; ctx.beginPath(); ctx.roundRect(40,40,920,540,32); ctx.fill();
+  ctx.fillStyle = text; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('TECHOVIA SPEED TEST', 500, 120);
+  ctx.fillStyle = text2; ctx.font = '18px sans-serif';
+  ctx.fillText(new Date().toLocaleString(), 500, 155);
+  ctx.fillStyle = primary; ctx.font = 'bold 86px sans-serif';
+  ctx.fillText(`${fmtDisplay(state.results.download)} ${state.unit}`, 500, 290);
+  ctx.fillStyle = text2; ctx.font = '22px sans-serif';
+  ctx.fillText(`Ping ${state.results.ping} ms   ·   Upload ${fmtDisplay(state.results.upload)} ${state.unit}`, 500, 350);
+  ctx.fillText(`Score ${state.results.score}/100  ·  Grade ${state.results.grade}`, 500, 395);
+  ctx.fillStyle = primary; ctx.font = 'bold 20px sans-serif';
+  ctx.fillText('Speed measured by Techovia', 500, 520);
+  const url = canvas.toDataURL('image/png');
+  const a = document.createElement('a');
+  a.href = url; a.download = 'techovia-speed-test.png';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast(t('saved'), 'success');
+}
+
+/* ================= Tabs & Sheets ================= */
+function switchTab(name){
+  $$('.segmented button[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab === name));
+  $$('.tab-content').forEach(c=>c.classList.toggle('active', c.dataset.tab === name));
+  if(name === 'trends'){ requestAnimationFrame(()=>drawTrend()); }
+}
+function openSheet(id){
+  $$('.sheet').forEach(s=>s.classList.remove('active'));
+  const sheet = document.getElementById(id);
+  if(sheet) sheet.classList.add('active');
+}
+function closeSheets(){
+  $$('.sheet').forEach(s=>s.classList.remove('active'));
+}
+
+/* ================= Init & Events ================= */
+function init(){
+  html.dataset.theme = state.theme;
+  html.dataset.style = state.style;
+  unitSelect.value = state.unit;
+  setRunning(false);
+  applyLang();
+  applyUnit();
+  setStatus('ready');
+
+  // duration active
+  $$('#durationOptions button').forEach(b=>{
+    b.classList.toggle('active', +b.dataset.duration === state.duration);
+  });
+
+  populateDevice();
+  renderNetInfo();
+  loadNetInfo();
+  renderHistory();
+  updateCalculator();
+  updateGauge(0);
+
+  // Consent
+  if(!state.consent){
+    $('#consentModal').classList.add('active');
+  }
+  const consentCheckbox = $('#consentCheckbox');
+  const consentAgree = $('#consentAgree');
+  if(consentCheckbox && consentAgree){
+    consentCheckbox.addEventListener('change', ()=>{
+      consentAgree.disabled = !consentCheckbox.checked;
+    });
+    consentAgree.addEventListener('click', ()=>{
+      state.consent = true;
+      localStorage.setItem('techovia_consent','1');
+      $('#consentModal').classList.remove('active');
+    });
+  }
+  $('#consentCancel')?.addEventListener('click', ()=>{
+    $('#consentModal').classList.remove('active');
+    $('#closedMessage').classList.add('active');
+  });
+
+  // Theme
+  $('#themeBtn')?.addEventListener('click', ()=>openSheet('themeSheet'));
+  themeGrid?.addEventListener('click', e=>{
+    const card = e.target.closest('[data-theme-id]');
+    if(!card) return;
+    state.theme = card.dataset.themeId;
+    applyTheme();
+  });
+  // Style
+  $('#styleBtn')?.addEventListener('click', ()=>openSheet('styleSheet'));
+  styleGrid?.addEventListener('click', e=>{
+    const card = e.target.closest('[data-style-id]');
+    if(!card) return;
+    state.style = card.dataset.styleId;
+    applyStyle();
+  });
+  // Settings
+  $('#settingsBtn')?.addEventListener('click', ()=>openSheet('settingsSheet'));
+  $$('[data-open]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      closeSheets();
+      const id = btn.dataset.open + 'Sheet';
+      const sheet = document.getElementById(id);
+      if(sheet) sheet.classList.add('active');
+    });
+  });
+  $$('[data-close]').forEach(btn=>{
+    btn.addEventListener('click', ()=>closeSheets());
+  });
+  $$('.sheet').forEach(sheet=>{
+    sheet.addEventListener('click', e=>{ if(e.target === sheet) closeSheets(); });
+  });
+
+  // Language
+  $('#langBtn')?.addEventListener('click', e=>{
+    e.stopPropagation();
+    langMenu.classList.toggle('open');
+  });
+  langMenu?.addEventListener('click', e=>{
+    const b = e.target.closest('[data-lang]');
+    if(!b) return;
+    state.lang = b.dataset.lang;
+    localStorage.setItem('techovia_lang', state.lang);
+    langMenu.classList.remove('open');
+    applyLang();
+  });
+  document.addEventListener('click', e=>{
+    if(!e.target.closest('.lang-wrap')) langMenu?.classList.remove('open');
+  });
+
+  // Units
+  unitSelect.addEventListener('change', applyUnit);
+
+  // Tabs
+  $$('.segmented button[data-tab]').forEach(b=>{
+    b.addEventListener('click', ()=>switchTab(b.dataset.tab));
+  });
+
+  // Nav
+  $$('.top-nav button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const nav = b.dataset.nav;
+      if(nav === 'top') window.scrollTo({top:0, behavior:'smooth'});
+      else if(nav === 'start') startTest();
+      else if(nav.startsWith('tab:')){
+        switchTab(nav.split(':')[1]);
+        $('.segmented').scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // Start / Stop
+  btnStart.addEventListener('click', startTest);
+  btnStop.addEventListener('click', stopTest);
+  powerBtn.addEventListener('click', stopTest);
+  fab.addEventListener('click', ()=>{ state.running ? stopTest() : startTest(); });
+
+  // Calculator
+  $('#sizeInput')?.addEventListener('input', updateCalculator);
+  $('#sizeUnit')?.addEventListener('change', updateCalculator);
+
+  // Duration
+  $$('#durationOptions button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      state.duration = +b.dataset.duration;
+      localStorage.setItem('techovia_duration', String(state.duration));
+      $$('#durationOptions button').forEach(x=>x.classList.toggle('active', x === b));
+    });
+  });
+
+  // History
+  historyList?.addEventListener('click', e=>{
+    const del = e.target.closest('[data-del]');
+    if(del){
+      state.history = state.history.filter(it=>it.id !== del.dataset.del);
+      localStorage.setItem('techovia_history', JSON.stringify(state.history));
+      renderHistory();
+      drawTrend();
+    }
+  });
+  $('#clearHistory')?.addEventListener('click', ()=>{
+    state.history = [];
+    localStorage.setItem('techovia_history', '[]');
+    renderHistory();
+    drawTrend();
+  });
+
+  // Trend filter
+  $('#trendFilter')?.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-days]');
+    if(!b) return;
+    state.trendDays = +b.dataset.days;
+    $$('#trendFilter button').forEach(x=>x.classList.toggle('active', x === b));
+    drawTrend();
+  });
+
+  // Footer actions
+  $('#shareBtn')?.addEventListener('click', shareResults);
+  $('#copyBtn')?.addEventListener('click', ()=>{
+    if(!state.results){ toast(t('noResults'), 'error'); return; }
+    copyText(summaryText());
+  });
+  $('#exportBtn')?.addEventListener('click', exportJSON);
+  $('#shareImageBtn')?.addEventListener('click', exportImage);
+
+  // Copy UA / API copy
+  $('#copyUA')?.addEventListener('click', ()=>copyText(navigator.userAgent));
+  $$('.api-copy-btn').forEach(b=>{
+    b.addEventListener('click', ()=>copyText(b.dataset.copy));
+  });
+
+  // FAB visibility
+  const updateFab = ()=>{
+    if(window.scrollY > 260 || state.running) fab.classList.add('visible');
+    else fab.classList.remove('visible');
+  };
+  window.addEventListener('scroll', updateFab, {passive:true});
+  updateFab();
+
+  // Resize
+  let resizeTimer = null;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(()=>{ drawGraph(); drawTrend(); }, 140);
+  });
+
+  // API
+  window.TechoviaAPI = {
+    get results(){ return state.results; },
+    get history(){ return state.history; },
+    get device(){
+      return {
+        ua: navigator.userAgent,
+        platform: navigator.platform,
+        language: navigator.language,
+        cores: navigator.hardwareConcurrency || null
+      };
+    },
+    get netInfo(){ return state.netInfo; },
+    start: startTest,
+    stop: stopTest
+  };
+
+  devLog('App initialized (style=' + state.style + ', theme=' + state.theme + ')');
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>
